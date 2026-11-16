@@ -7,7 +7,7 @@ import { bakeRays, RayBundle, RayData } from '../scene/rays';
 import { ocs } from '../scene/util';
 import { FocalPlaneImage } from '../scene/exposure';
 import { buildHuman } from '../scene/human';
-import { CameraTween, createLabels, createViewer, easeInOutCubic as ease, faceCutPlane, createGui, addChips } from './common';
+import { CameraTween, createLabels, createViewer, easeInOutCubic as ease, faceCutPlane, createGui, addChips, setTour } from './common';
 
 const bandText = (b: Band) => `${b} · ${BAND_INFO[b].range} · ${BAND_INFO[b].note}`;
 
@@ -275,7 +275,9 @@ function goView(name: string) {
 }
 
 const gui = createGui();
-addChips(gui, 'Views', Object.keys(VIEWS), goView);
+const markView = addChips(gui, 'Views', Object.keys(VIEWS), goView);
+// tour: along the light, then apart; the exploded view reassembles into the overview
+setTour(['Overview', 'Front (L1)', 'Light path', 'Filter exchanger', 'Focal plane', 'Exploded'], (k) => (markView(k), goView(k)));
 const fo = gui.addFolder('Display');
 fo.add(state, 'cutaway').name('Cutaway');
 fo.add(state, 'rays').name('Light rays');

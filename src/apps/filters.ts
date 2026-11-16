@@ -6,7 +6,7 @@ import { buildLSSTCam } from '../scene/lsstcam';
 import { FESStep } from '../scene/fes';
 import { cutPlane } from '../scene/materials';
 import { ocs } from '../scene/util';
-import { CameraTween, createLabels, createViewer, faceCutPlane, createGui, addChips } from './common';
+import { CameraTween, createLabels, createViewer, faceCutPlane, createGui, addChips, setTour } from './common';
 
 const bandText = (b: Band) => `${b} · ${BAND_INFO[b].note}`;
 
@@ -206,7 +206,9 @@ function goView(name: string) {
   gui.controllersRecursive().forEach((c) => c.updateDisplay());
 }
 const gui = createGui();
-addChips(gui, 'Views', Object.keys(VIEWS), goView);
+const markView = addChips(gui, 'Views', Object.keys(VIEWS), goView);
+// tour: the filter in the beam, the camera around it, then its way up to the standby socket and the carousel
+setTour(['Front (from L2)', 'Inside the camera', 'Side (path of the filter)', 'Standby socket', 'Carousel (from behind)'], (k) => (markView(k), goView(k)));
 const fd = gui.addFolder('Display');
 fd.add(state, 'body').name('Camera body').onChange(applyVisibility);
 fd.add(state, 'lenses').name('L1–L2 lenses').onChange(applyVisibility);

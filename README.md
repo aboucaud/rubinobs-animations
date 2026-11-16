@@ -57,6 +57,14 @@ Project notes for contributors and Claude Code (conventions, the two rules to ke
 
 Shared modules: `src/optics/` (ray tracer), `src/scene/` (telescope, camera, filter exchanger, focal plane, observatory, rays, materials, band colours) and `src/apps/common.ts` (renderer, labels, camera tweens, cutaway plane).
 
+## Presentation mode (demonstrations)
+
+Add `?present` to a page's address (or click **⛶ Present**, or press **P**): larger panels readable from a
+few metres, no settings menu, full screen when started from the button or the key, and after 90 s without
+input the page tours its preset views, in an order that leads smoothly from one to the next, until someone touches the screen. Keys, in both modes:
+**u g r i z y** choose a filter, **Space** starts the page's main action, **← →** change view,
+**F** full screen, **H** (or **?**) the list of shortcuts for the page, **Esc** closes it or leaves the presentation mode.
+
 ## Performance
 
 - **Models.** The geometry is procedural and made of thousands of small parts. Once built, the static meshes of every rigid assembly are merged into one mesh per material (`src/scene/optimize.ts`); moving parts (filters, carousel clamps, autochanger, shutter blades, dome doors and vents) stay separate. This cuts draw calls per frame by 5–7× (telescope page: ≈ 2,000 → ≈ 300). Terrain road lookups use a spatial grid (exact same heights, ≈ 2.4× faster).
