@@ -209,7 +209,7 @@ function updateInfo() {
     .join(', ');
   const travelNs = ((rays.meanOkLength - (12.5 - 9.818)) / 0.299792458).toFixed(0);
   info.innerHTML = `
-    <div class="band" style="--c:${BAND_HEX[BAND]}">${BAND}<span>${b.range} · ${b.note}${b.falseColour ? ' (false colour)' : ''}</span></div>
+    <div class="band" style="--c:${BAND_HEX[BAND]}">${BAND}<span><span>${b.range}</span><span>${b.note}${b.falseColour ? ' (false colour)' : ''}</span></span></div>
     <div>Star at <b>${state.fieldAngle.toFixed(2)}°</b> from the centre of the field</div>
     <div>Lands at <b>${mm(landing.x)}, ${mm(landing.y)} mm</b> (r = ${mm(r)} mm)</div>
     <div>Sensor: <b>${ccd ? `${ccd.raft} ${ccd.ccd}` : 'gap between CCDs'}</b></div>

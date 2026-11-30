@@ -9,7 +9,8 @@ import { FocalPlaneImage } from '../scene/exposure';
 import { buildHuman } from '../scene/human';
 import { CameraTween, createLabels, createViewer, easeInOutCubic as ease, faceCutPlane, createGui, addChips, setTour } from './common';
 
-const bandText = (b: Band) => `${b} · ${BAND_INFO[b].range} · ${BAND_INFO[b].note}`;
+// range and note in their own spans (translated one by one), set apart by .band's spacing
+const bandText = (b: Band) => `<span>${BAND_INFO[b].range}</span><span>${BAND_INFO[b].note}</span>`;
 
 // ---------------------------------------------------------------- renderer & scene
 const { renderer, scene, camera, controls, composer } = createViewer({
@@ -203,7 +204,8 @@ function updateHud() {
   const loader = BANDS.find((b) => cs.home[b] === undefined);
   info.innerHTML = `
     <div class="band" style="--c:${cs.beam ? BAND_HEX[cs.beam] : '#ccc'}">${cs.beam ?? '∅'}<span>${cs.beam ? bandText(cs.beam) : cs.transit ? 'filter in transit' : 'no filter in the beam'}</span></div>
-    <div>Shutter: <b>${state.shutter}</b> · Carousel: <b>${loaded.join(' ')}</b> <span class="k">(${loader} waits in the loader)</span></div>
+    <div>Shutter: <b>${state.shutter}</b></div>
+    <div>Carousel: <b>${loaded.join(' ')}</b> <span class="k">(${loader} waits in the loader)</span></div>
     ${busy ? `<div class="seq key"><b>${seqName}</b><br>${step.label}<div class="clock">real time ${realClock.toFixed(1)} s</div></div>` : `<div class="k">Pick an action below. Times are shown as they happen on the real camera.</div>`}`;
   document.querySelectorAll<HTMLButtonElement>('#bar button').forEach((b) => {
     const f = b.dataset.band as Band | undefined;

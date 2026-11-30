@@ -83,7 +83,7 @@ function initPresentation() {
   const body = document.body;
   const btn = document.createElement('button');
   btn.id = 'present';
-  // after the EN · FR · ES switch (i18n.ts), which follows the home link
+  // after the EN FR ES switch (i18n.ts), which follows the home link
   (document.querySelector('header nav.lang') ?? document.querySelector('header a.home'))?.after(btn);
   const hint = document.getElementById('hint');
   let last = performance.now();
@@ -136,7 +136,7 @@ function initPresentation() {
       ['F', 'Full screen'],
       ['P', 'Presentation mode'],
       ['H', 'Show or hide this list'],
-      ['Esc', 'Close · leave the presentation mode'],
+      ['Esc', 'Close / leave the presentation mode'],
     ];
     keys = document.createElement('div');
     keys.id = 'keys';
@@ -257,8 +257,8 @@ function showHint(canvas: HTMLCanvasElement) {
     // storage unavailable (private mode, some embeds): show the hint every time
   }
   hint.textContent = matchMedia('(pointer: coarse)').matches
-    ? 'Drag to turn · pinch to zoom · tap a label'
-    : 'Drag to turn · scroll to zoom · right-drag to pan · click a label';
+    ? 'Drag to turn / pinch to zoom / tap a label'
+    : 'Drag to turn / scroll to zoom / right-drag to pan / click a label';
   hint.hidden = false;
   const done = () => {
     hint.classList.add('gone');
