@@ -3,7 +3,6 @@
 // yoke whose inclined legs hold the elevation bearing on the axis. Under each ring, a low grey
 // drive housing (the rings carry the drive track, not the weight).
 import * as THREE from 'three';
-import { MAT } from './materials';
 import { beam } from './util';
 import { mergeStatic } from './optimize';
 
@@ -18,9 +17,13 @@ const YOKE_OUT = 7.7;
 
 export function buildAzimuth(): THREE.Group {
   const g = new THREE.Group();
-  // own material: the telescope page fades it when seen from below. 9 m radius: wide enough for
-  // the yokes' legs (the drawing spans ~17 m)
-  const plat = new THREE.Mesh(new THREE.CylinderGeometry(9.0, 9.2, 0.6, 96), MAT.paint.clone());
+  // grey steel deck, not teal: it is part of the azimuth floor, not of the mount (photos). Own
+  // material: the telescope page fades it when seen from below. 9 m radius: wide enough for the
+  // yokes' legs (the drawing spans ~17 m)
+  const plat = new THREE.Mesh(
+    new THREE.CylinderGeometry(9.0, 9.2, 0.6, 96),
+    new THREE.MeshStandardMaterial({ color: 0x777b80, metalness: 0.3, roughness: 0.75 }),
+  );
   plat.name = 'platform';
   plat.position.y = -0.3;
   g.add(plat);
