@@ -41,8 +41,11 @@ for (const [k, v] of Object.entries(DICT)) {
 }
 
 const NUMBER = /^-?\d+(\.\d+)?$/;
+// thousands separated from 10,000 on, except in Spanish: the Chilean media kit writes "2.647 metros"
+// ('always' also groups 4 digits in Spanish; this TypeScript lib only knows booleans)
+const grouping = (x: number) => (Math.abs(x) >= (LANG === 'es' ? 1000 : 10000) ? ('always' as unknown as boolean) : false);
 const numberFormat = (s: string) =>
-  new Intl.NumberFormat(LANG, { minimumFractionDigits: s.split('.')[1]?.length ?? 0, useGrouping: Math.abs(+s) >= 10000 }).format(+s);
+  new Intl.NumberFormat(LANG, { minimumFractionDigits: s.split('.')[1]?.length ?? 0, useGrouping: grouping(+s) }).format(+s);
 
 /** The translation of an English text (white space collapsed), or null if there is none. */
 function translate(text: string): string | null {
