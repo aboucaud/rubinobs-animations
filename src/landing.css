@@ -36,6 +36,8 @@ a.card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.22);
 .next b { color: var(--text); }
 footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 footer a { color: var(--accent-text); }
+/* landing footer: one line, items set apart by space only */
+.footline { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 
 /* home-page loop of the film (storyboard D7/D8): muted, looping, poster only with reduced motion */
 .teaser { position: relative; display: block; margin: 0 0 28px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9;
