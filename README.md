@@ -49,7 +49,7 @@ Tools (`tools/`):
 | `telescope/` | `src/apps/telescope.ts` | the Simonyi telescope with a live ray trace from the sky to the focal plane |
 | `camera/` | `src/apps/camera.ts` | LSSTCam: exploded view, light through L1–L3, filter exchange, shutter, exposure and readout |
 | `filters/` | `src/apps/filters.ts` | the filter exchange system (carousel + autochanger), step by step with real timings |
-| `observatory/` | `src/apps/observatory.ts` | the summit, the rotating dome and the survey, from day to night |
+| `observatory/` | `src/apps/observatory.ts` | the summit, the rotating dome and the survey, from day to night. Not linked from the landing page while it is reworked (Nov 2026): online at its address, with a "work in progress" note |
 | `film/` | `src/media.ts` | the film as a video (47 s), linked from the landing page, whose banner plays a 10 s loop of it. The videos are hosted outside the repository; their addresses are in `src/media.ts` |
 | `film/3d/` | `src/apps/film.ts` | the same film computed live in 3D, and the page `tools/film.cjs` renders the videos from: filter exchange, the camera built around it, its descent into the telescope, starlight down to the focal plane |
 
