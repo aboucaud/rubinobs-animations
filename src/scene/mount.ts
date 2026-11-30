@@ -7,8 +7,11 @@ import { MAT } from './materials';
 import { beam } from './util';
 import { mergeStatic } from './optimize';
 
-export const AXIS_HEIGHT = 7.0; // elevation axis above the azimuth floor (APPROX)
-// the elevation rings occupy |x| 5.75–6.45 and sweep a 6.25 m disc about the axis: the yokes stay
+// elevation axis above the azimuth floor (APPROX): as low as the tube allows. The farthest point
+// swept below the axis is the mirror cell's lower edge (6.16 m from the axis at ~45°), 0.29 m
+// above the platform; the side blocks of the centre section (5.9 m) clear the drive housings
+export const AXIS_HEIGHT = 6.45;
+// the elevation rings occupy |x| 5.75–6.45 and sweep a 5.8 m disc about the axis: the yokes stay
 // outside it, from 6.7 m (the telescope's hub ends at 6.65 m)
 const YOKE_IN = 6.7;
 const YOKE_OUT = 7.7;
@@ -37,10 +40,10 @@ export function buildAzimuth(): THREE.Group {
     for (const sz of [-1, 1]) g.add(beam(v(xc, 0, sz * 4.4), v(xc, AXIS_HEIGHT - 0.9, sz * 0.95), wx, 0.9, grey));
     g.add(beam(v(xc, 0, 0), v(xc, AXIS_HEIGHT - 1.3, 0), wx * 0.9, 1.2, grey));
     g.add(beam(v(xc, 2.4, -3.1), v(xc, 2.4, 3.1), wx * 0.8, 0.45, grey));
-    // steel drive housing under the ring (its bottom is 0.75 m above the platform); narrower than the
+    // steel drive housing under the ring (its bottom is 0.65 m above the platform); narrower than the
     // ring, so the tube's lower box (|x| ≤ 5.75 m) never sweeps through it
-    const drive = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.55, 2.6), grey);
-    drive.position.set(sg * 6.1, 0.275, 0);
+    const drive = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 2.6), grey);
+    drive.position.set(sg * 6.1, 0.2, 0);
     g.add(drive);
   }
   mergeStatic(g, [plat]);
