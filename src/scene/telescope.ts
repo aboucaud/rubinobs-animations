@@ -250,6 +250,14 @@ export function buildTelescope(rubin: Rubin): Telescope {
     }
   }
 
+  // the top of the tube is cut by the cutaway too, like the centre section (bare metal has no cut
+  // variant in MAT: one is made here, sharing the live cut plane)
+  const BARE_CUT = MAT.bare.clone();
+  BARE_CUT.clippingPlanes = MAT.paintCut.clippingPlanes;
+  BARE_CUT.side = THREE.DoubleSide;
+  const SPIDER_CUT = MAT.spiderGrey.clone();
+  SPIDER_CUT.clippingPlanes = MAT.paintCut.clippingPlanes;
+  SPIDER_CUT.side = THREE.DoubleSide;
   // ------------------------------------------------------------------ Top-end assembly piers (APPROX)
   const piers = new THREE.Group();
   const zP0 = 2.878;
@@ -261,9 +269,9 @@ export function buildTelescope(rubin: Rubin): Telescope {
     const a = (k * Math.PI) / 2;
     const P = (da: number, z: number, rr: number) => ocs(rr * Math.cos(a + da), rr * Math.sin(a + da), z);
     for (const sg of [-1, 1]) {
-      piers.add(cylinderBetween(P(sg * 0.28, zP0, 5.2), P(sg * 0.72, zP1, 4.95), 0.27, MAT.paint, 20));
+      piers.add(cylinderBetween(P(sg * 0.28, zP0, 5.2), P(sg * 0.72, zP1, 4.95), 0.27, MAT.paintCut, 20));
       // end plate on the centre section
-      const plate = box(0, 0, 0, 0.7, 0.7, 0.12, MAT.paint);
+      const plate = box(0, 0, 0, 0.7, 0.7, 0.12, MAT.paintCut);
       plate.position.copy(P(sg * 0.28, zP0 + 0.06, 5.2));
       piers.add(plate);
     }
@@ -272,9 +280,9 @@ export function buildTelescope(rubin: Rubin): Telescope {
 
   // Mid-level baffle ring
   const mid = BF.find((b) => b.name === 'MidLevel')!;
-  ota.add(annulusMesh(mid.inner, mid.outer, mid.z, MAT.black, 0.03));
+  ota.add(annulusMesh(mid.inner, mid.outer, mid.z, MAT.blackCut, 0.03));
   // 3 mm inside the baffle's rim (r = 5.125 m): a flush outer face z-fights with the rim
-  ota.add(tube(5.0, mid.outer - 0.003, mid.z - 0.45, mid.z, MAT.paint));
+  ota.add(tube(5.0, mid.outer - 0.003, mid.z - 0.45, mid.z, MAT.paintCut));
   // a row of small round lightening holes on its outer face (front photo)
   for (let k = 0; k < 48; k++) {
     const a = (k / 48) * Math.PI * 2;
@@ -289,15 +297,16 @@ export function buildTelescope(rubin: Rubin): Telescope {
   const up = BF.find((b) => b.name === 'UpperTopEnd')!;
   const lo = BF.find((b) => b.name === 'LowerTopEnd')!;
   // flanges = the two batoid baffles; the ring itself is unpainted metal (photos)
-  ter.add(annulusMesh(up.inner, up.outer, up.z, MAT.bare, 0.04)); // sky-facing flange: bare metal
-  ter.add(annulusMesh(lo.inner, lo.outer, lo.z, MAT.black, 0.04)); // lower flange: black baffle
+  ter.add(annulusMesh(up.inner, up.outer, up.z, BARE_CUT, 0.04)); // sky-facing flange: bare metal
+  ter.add(annulusMesh(lo.inner, lo.outer, lo.z, MAT.blackCut, 0.04)); // lower flange: black baffle
   // box-section webs perforated with a row of large round lightening holes (side drawing), one
   // between each pair of diaphragms
   const webH = up.z - lo.z - 0.04;
   const zMid = (up.z + lo.z) / 2;
   const HOLES = 32;
   for (const rw of [4.47, 4.88]) {
-    const m = (rw > 4.6 ? MAT.paint : MAT.bare).clone();
+    const m = (rw > 4.6 ? MAT.paintCut : BARE_CUT).clone();
+    m.clippingPlanes = MAT.paintCut.clippingPlanes; // clone() copies the planes: share the live one
     m.alphaMap = perforatedAlpha(HOLES, 0.78, (2 * Math.PI * rw) / webH);
     m.alphaTest = 0.5;
     m.side = THREE.DoubleSide;
@@ -309,7 +318,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
   // − π/2 on the cylinder's UVs, so the gaps fall on multiples of 2π/32)
   for (let k = 0; k < HOLES; k++) {
     const a = (k / HOLES) * Math.PI * 2;
-    const d = box(4.675 * Math.cos(a), 4.675 * Math.sin(a), zMid, 0.4, 0.015, webH, MAT.paint);
+    const d = box(4.675 * Math.cos(a), 4.675 * Math.sin(a), zMid, 0.4, 0.015, webH, MAT.paintCut);
     d.rotation.y = a;
     ter.add(d);
   }
@@ -319,10 +328,10 @@ export function buildTelescope(rubin: Rubin): Telescope {
   // ------------------------------------------------------------------ Spider spindle, centre plate, vanes
   const spider = new THREE.Group();
   const zCap = 9.818006;
-  spider.add(tube(1.05, 1.1, 6.95, zCap, MAT.paint, 64));
-  spider.add(annulusMesh(0, 1.1, zCap, MAT.paint, 0.05, 64));
+  spider.add(tube(1.05, 1.1, 6.95, zCap, MAT.paintCut, 64));
+  spider.add(annulusMesh(0, 1.1, zCap, MAT.paintCut, 0.05, 64));
   for (const r of SPIDER.rects.slice(0, 4)) {
-    const m = box(0, 0, SPIDER.z, r.w, r.h, 0.06, MAT.spiderGrey);
+    const m = box(0, 0, SPIDER.z, r.w, r.h, 0.06, SPIDER_CUT);
     m.rotation.y = r.th; // OCS rotation about z == rotation about Y (sign flip of y absorbed)
     spider.add(m);
   }
@@ -338,7 +347,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
     for (const sg of [-1, 1]) {
       const a = ocs(fx + sg * s0 * ux, fy + sg * s0 * uy, SPIDER.z - 0.22);
       const b = ocs(fx + sg * s1 * ux, fy + sg * s1 * uy, SPIDER.z - 0.22);
-      spider.add(beam(a, b, 0.05, 0.44, MAT.spiderGrey));
+      spider.add(beam(a, b, 0.05, 0.44, SPIDER_CUT));
     }
   }
   ota.add(spider);
