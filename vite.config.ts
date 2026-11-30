@@ -18,6 +18,7 @@ export default defineConfig({
         filters: resolve(import.meta.dirname, 'filters/index.html'),
         film: resolve(import.meta.dirname, 'film/index.html'),
         film3d: resolve(import.meta.dirname, 'film/3d/index.html'),
+        about: resolve(import.meta.dirname, 'about/index.html'),
       },
       output: {
         manualChunks: (id: string) => (id.includes('node_modules/three/') ? 'three' : id.includes('node_modules/lil-gui/') ? 'gui' : undefined),

@@ -47,6 +47,13 @@ footer a { color: var(--accent-text); }
 
 /* film page */
 .back { margin: 0 0 18px; font-size: 14px; }
+/* about page: one readable column of short sections */
+.about-page main { max-width: 760px; }
+.about-page section { margin: 0 0 32px; }
+.about-page h2 { font-size: 22px; line-height: 1.25; margin: 0 0 10px; color: #fff; }
+.about-page section p, .about-page li { color: #c3cddd; margin: 0 0 10px; }
+.about-page ul { margin: 0; padding-left: 20px; }
+.about-page section a { color: var(--accent-text); }
 .back a, .film-links a { color: var(--accent-text); }
 .film { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
 .film-links { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
