@@ -36,6 +36,8 @@ a.card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.22);
 .next b { color: var(--text); }
 footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 footer a { color: var(--accent-text); }
+/* landing footer: one line, items set apart by space only */
+.footline { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 
 /* home-page loop of the film (storyboard D7/D8): muted, looping, poster only with reduced motion */
 .teaser { position: relative; display: block; margin: 0 0 28px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9;
@@ -47,6 +49,13 @@ footer a { color: var(--accent-text); }
 
 /* film page */
 .back { margin: 0 0 18px; font-size: 14px; }
+/* about page: one readable column of short sections */
+.about-page main { max-width: 760px; }
+.about-page section { margin: 0 0 32px; }
+.about-page h2 { font-size: 22px; line-height: 1.25; margin: 0 0 10px; color: #fff; }
+.about-page section p, .about-page li { color: #c3cddd; margin: 0 0 10px; }
+.about-page ul { margin: 0; padding-left: 20px; }
+.about-page section a { color: var(--accent-text); }
 .back a, .film-links a { color: var(--accent-text); }
 .film { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
 .film-links { margin: 14px 0 0; font-size: 15px; color: var(--muted); }

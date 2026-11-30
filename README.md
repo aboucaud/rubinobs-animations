@@ -46,6 +46,7 @@ Tools (`tools/`):
 | Page | Source | What it shows |
 |---|---|---|
 | `index.html` | landing page | links to every animation |
+| `about/` | static page | who made the animations, what is exact and what is schematic, credits, how to cite, how to report an error; linked from the footers of the landing and film pages |
 | `telescope/` | `src/apps/telescope.ts` | the Simonyi telescope with a live ray trace from the sky to the focal plane |
 | `camera/` | `src/apps/camera.ts` | LSSTCam: exploded view, light through L1–L3, filter exchange, shutter, exposure and readout |
 | `filters/` | `src/apps/filters.ts` | the filter exchange system (carousel + autochanger), step by step with real timings |
