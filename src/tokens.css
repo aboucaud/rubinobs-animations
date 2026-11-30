@@ -13,6 +13,7 @@
   --accent: #2e7f82; /* Rubin teal (PALETTE.rubinTeal): white text on it is 4.6:1 */
   --accent-hi: #45a3a6;
   --accent-text: #7fd0d3; /* teal for text and lines on dark panels */
+  --warn: #f2b33d; /* amber, opposite teal (not the r band's orange): unfinished work */
   --done: #3fb37f;
   --radius: 10px;
   --radius-sm: 8px;
