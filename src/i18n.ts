@@ -97,7 +97,7 @@ function translateTree(root: Node) {
   for (let n = walk.nextNode(); n; n = walk.nextNode()) translateText(n as Text);
 }
 
-/** EN · FR · ES links, after the "← All animations" link of a page or at the top of the landing page. */
+/** EN FR ES links, after the "← All animations" link of a page or at the top of the landing page. */
 function addSwitch() {
   const nav = document.createElement('nav');
   nav.className = 'lang';

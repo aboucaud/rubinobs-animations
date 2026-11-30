@@ -8,7 +8,6 @@ import { cutPlane } from '../scene/materials';
 import { ocs } from '../scene/util';
 import { CameraTween, createLabels, createViewer, faceCutPlane, createGui, addChips, setTour } from './common';
 
-const bandText = (b: Band) => `${b} · ${BAND_INFO[b].note}`;
 
 // ---------------------------------------------------------------- renderer & scene
 const { renderer, scene, camera, controls, composer } = createViewer({
@@ -138,9 +137,9 @@ function updateHud() {
   const loaded = BANDS.filter((b) => s.home[b] !== undefined);
   const prog = realTotal ? Math.min(1, realClock / realTotal) : 0;
   info.innerHTML = `
-    <div class="band" style="--c:${s.beam ? BAND_HEX[s.beam] : '#ccc'}">${s.beam ?? (s.transit ? s.transit.band : '∅')}<span>${s.beam ? 'in the beam · ' + bandText(s.beam) : s.transit ? 'filter moving' : 'no filter in the beam'}</span></div>
-    <div>Carousel: <b>${loaded.join(' ')}</b> <span class="k">· ${s.loaderOut ?? '—'} waits in the loader</span></div>
-    ${target !== undefined ? `<div class="seq key"><b>${target ? 'Exchange → ' + target : 'Store the filter: none in the beam'}</b><div class="bar"><i style="width:${(prog * 100).toFixed(1)}%"></i></div><div class="clock">real time ${realClock.toFixed(1)} / ${realTotal.toFixed(1)} s · shown ×${state.speed}${state.paused ? ' · paused' : ''}</div></div>` : ''}`;
+    <div class="band" style="--c:${s.beam ? BAND_HEX[s.beam] : '#ccc'}">${s.beam ?? (s.transit ? s.transit.band : '∅')}<span>${s.beam ? `<span>in the beam</span><span>${BAND_INFO[s.beam].note}</span>` : s.transit ? 'filter moving' : 'no filter in the beam'}</span></div>
+    <div>Carousel: <b>${loaded.join(' ')}</b> <span class="k">(${s.loaderOut ?? '—'} waits in the loader)</span></div>
+    ${target !== undefined ? `<div class="seq key"><b>${target ? 'Exchange → ' + target : 'Store the filter: none in the beam'}</b><div class="bar"><i style="width:${(prog * 100).toFixed(1)}%"></i></div><div class="clock">real time ${realClock.toFixed(1)} / ${realTotal.toFixed(1)} s, shown ×${state.speed}${state.paused ? ' <span>(paused)</span>' : ''}</div></div>` : ''}`;
   const bn = document.getElementById('bNone') as HTMLButtonElement;
   bn.disabled = !!queue.length || s.beam === null;
   bn.classList.toggle('active', s.beam === null && !s.transit);

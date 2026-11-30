@@ -350,10 +350,10 @@ function updateHud() {
         ? 'Opening the dome'
         : 'Dome closed';
   info.innerHTML = `
-    <div class="band" style="--c:#7fd6d8">${tod}<span>Cerro Pachón, Chile · 2,650 m</span></div>
+    <div class="band" style="--c:#7fd6d8">${tod}<span>Cerro Pachón, Chile (2,650 m)</span></div>
     <div class="key">${phase}</div>
-    <div>Telescope az <b>${(((state.telAz % 360) + 360) % 360).toFixed(1)}°</b> el <b>${state.telEl.toFixed(1)}°</b> · Dome az <b>${(((state.domeAz % 360) + 360) % 360).toFixed(1)}°</b></div>
-    ${state.observing ? `<div>Visits tonight: <b>${state.visits}</b> · local time <b>${fmtClock(state.realClock)}</b> <span class="k">(×${TIME_SCALE} speed)</span></div>` : ''}
+    <div>Telescope az <b>${(((state.telAz % 360) + 360) % 360).toFixed(1)}°</b> el <b>${state.telEl.toFixed(1)}°</b> / Dome az <b>${(((state.domeAz % 360) + 360) % 360).toFixed(1)}°</b></div>
+    ${state.observing ? `<div>Visits tonight: <b>${state.visits}</b>, local time <b>${fmtClock(state.realClock)}</b> <span class="k">(×${TIME_SCALE} speed)</span></div>` : ''}
     <div class="k">The 350 t telescope slews at up to 10.5°/s; the 600 t dome only manages 1.5°/s, so it starts turning toward the next field before the exposure ends.</div>`;
   (document.getElementById('bOpen') as HTMLButtonElement).textContent = state.wantOpen ? 'Close the dome' : 'Open the dome';
   (document.getElementById('bObs') as HTMLButtonElement).textContent = state.observing ? '■ Stop the survey' : '▶ Start the survey';
