@@ -14,6 +14,20 @@ nav.lang { pointer-events: auto; display: inline-flex; gap: 2px; margin-left: 10
 nav.lang a { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--muted); text-decoration: none; padding: 0 4px; border-radius: 4px; }
 nav.lang a:hover { color: #fff; }
 nav.lang a[aria-current] { color: var(--accent-text); outline: 1px solid var(--accent-text); }
+/* presentation mode button (initPresentation), next to the home link */
+#present { pointer-events: auto; margin-left: 12px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 12px var(--font); color: var(--accent-text); }
+#present:hover { color: #fff; }
+body.phone #present { display: none; }
+/* keyboard shortcuts (H or ?, initPresentation) */
+#keys { position: fixed; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; padding: 18px 22px; border-radius: var(--radius, 10px);
+  background: rgba(8, 12, 22, .96); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .12); font: 13px var(--font); color: #e8eef2; cursor: pointer; }
+#keys h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+#keys dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; align-items: center; }
+#keys dt { white-space: nowrap; }
+#keys dd { margin: 0; color: var(--muted); }
+#keys kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; text-align: center; font: 12px var(--font); color: #fff; }
+body.present #keys { zoom: 1.4; }
 header h1 { margin: 0; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
 header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 #info { position: fixed; left: 14px; top: calc(max(12px, env(safe-area-inset-top)) + 62px); max-width: 330px;
@@ -118,6 +132,14 @@ body.phone #bar .short { display: inline; }
 #info .bar { height: 4px; background: rgba(255,255,255,.12); border-radius: 2px; margin-top: 5px; overflow: hidden; }
 #info .bar i { display: block; height: 100%; background: var(--accent-text); }
 #bar select { background: rgba(255,255,255,.08); color: #fff; font: 13px var(--font); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 4px; }
+
+/* ---------------------------------------------------------------- presentation mode
+   For a projector or a stand screen (initPresentation in common.ts): panels 1.4× larger, readable
+   from a few metres, and no settings menu (keys and the views tour replace it). */
+body.present .lil-gui.lil-root { display: none; }
+body.present :is(header, #info, #bar, #steps, #insetWrap, #tip, #hint) { zoom: 1.4; }
+body.present .label { font-size: 16px; padding: 6px 11px; }
+body.present .label::before { top: 11px; }
 
 /* ---------------------------------------------------------------- phones
    body.phone is set by initPhoneLayout (common.ts) for narrow (portrait) or short (landscape)

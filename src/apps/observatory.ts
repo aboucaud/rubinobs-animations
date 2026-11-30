@@ -6,7 +6,7 @@ import { buildAzimuth, AXIS_HEIGHT } from '../scene/mount';
 import { RayBundle } from '../scene/rays';
 import { buildObservatory, SITE, domeCut, terrainHeight } from '../scene/observatory';
 import { buildHuman, HUMAN_MAT } from '../scene/human';
-import { CameraTween, createLabels, createViewer, createGui, addChips } from './common';
+import { CameraTween, createLabels, createViewer, createGui, addChips, setTour } from './common';
 
 const TIME_SCALE = 6; // animation runs 6× faster than reality during the survey
 
@@ -415,7 +415,9 @@ function goView(name: string) {
   gui.controllersRecursive().forEach((c) => c.updateDisplay());
 }
 const gui = createGui();
-addChips(gui, 'Views', Object.keys(VIEWS), goView);
+const markView = addChips(gui, 'Views', Object.keys(VIEWS), goView);
+// tour: from far to near, from the map of the summit down into the dome
+setTour(['Map view (with AuxTel)', 'AuxTel & roads', 'Summit', 'Aerial (south-east)', 'Dome', 'Into the slit', 'Inside (cutaway)', 'Telescope at work'], (k) => (markView(k), goView(k)));
 const fd = gui.addFolder('Display');
 fd.add(state, 'cutaway').name('Cut the dome open');
 fd.add(state, 'labels').name('Labels');

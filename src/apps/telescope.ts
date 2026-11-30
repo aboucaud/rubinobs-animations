@@ -8,7 +8,7 @@ import { RayBuilder, RayBundle, RayData, rayBytes, TraceCache } from '../scene/r
 import { ocs, ocsv } from '../scene/util';
 import { LAYOUT, ccdAt } from '../scene/focalplane';
 import { buildHuman } from '../scene/human';
-import { CameraTween, createLabels, createViewer, faceCutPlane, dotTexture, createGui, addChips } from './common';
+import { CameraTween, createLabels, createViewer, faceCutPlane, dotTexture, createGui, addChips, setTour } from './common';
 
 // ---------------------------------------------------------------- renderer & scene
 const { renderer, scene, camera, controls, composer, onResize } = createViewer({
@@ -318,6 +318,8 @@ const fDisplay = gui.addFolder('Display');
 fDisplay.add(state, 'labels').name('Labels');
 const glassCtrl = fDisplay.add(state, 'glass').name('Lenses & filter');
 const markMenuView = addChips(gui, 'Extra views', Object.keys(VIEWS).filter((v) => !(v in QUICK_VIEWS)), goView);
+// tour: along the light, from the sky down to the focal plane (goView marks the bar and the menu)
+setTour(['From the sky', 'Overview', 'Light path (side)', 'Top end & M2', 'Inside the camera', 'Focal plane'], goView);
 
 // ---------------------------------------------------------------- bottom bar: wavefront, display switches, quick views
 /** a button text, shortened on phones */

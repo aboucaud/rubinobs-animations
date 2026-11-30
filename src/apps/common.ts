@@ -54,6 +54,133 @@ export function addChips(gui: GUI, title: string, names: string[], pick: (name: 
   }
   return mark;
 }
+/**
+ * The order in which the arrow keys and the presentation tour step through a page's views. Each page
+ * gives its own, chosen so that one view leads smoothly to the next (from far to near, along the light).
+ */
+let tour: { names: string[]; go: (name: string) => void; i: number } | null = null;
+export function setTour(names: string[], go: (name: string) => void) {
+  tour = { names, go, i: -1 };
+}
+function stepView(d: number) {
+  if (!tour) return;
+  const n = tour.names.length;
+  tour.i = (tour.i + d + n) % n;
+  tour.go(tour.names[tour.i]);
+}
+
+/** Presentation tour: after this long without input, the views play in turn. */
+const IDLE_S = 90;
+const TOUR_STEP_S = 15;
+
+/**
+ * Presentation mode, for demonstrations on a projector or a stand screen (`?present`, the header
+ * button or P): larger panels, no settings menu, and after IDLE_S without input a tour of the
+ * views. Keys work in both modes: u g r i z y filters, Space the main action, ← → views, H the list of keys,
+ * F full screen, P presentation, Esc leaves it.
+ */
+function initPresentation() {
+  const body = document.body;
+  const btn = document.createElement('button');
+  btn.id = 'present';
+  // after the EN · FR · ES switch (i18n.ts), which follows the home link
+  (document.querySelector('header nav.lang') ?? document.querySelector('header a.home'))?.after(btn);
+  const hint = document.getElementById('hint');
+  let last = performance.now();
+  let touring = false;
+  let nextStep = 0;
+
+  function set(on: boolean) {
+    body.classList.toggle('present', on);
+    btn.textContent = on ? '✕ Exit presentation' : '⛶ Present';
+    stopTour();
+    // panel and label sizes change: let the layout code measure again
+    dispatchEvent(new Event('resize'));
+  }
+  function fullscreen(on: boolean) {
+    if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  function stopTour() {
+    if (touring && hint) hint.classList.add('gone');
+    touring = false;
+  }
+  const click = (sel: string) => {
+    const b = document.querySelector<HTMLButtonElement>(sel);
+    if (b && !b.disabled) b.click();
+  };
+
+  btn.onclick = () => {
+    const on = !body.classList.contains('present');
+    set(on);
+    fullscreen(on);
+  };
+  set(new URLSearchParams(location.search).has('present'));
+
+  const input = () => {
+    last = performance.now();
+    if (touring) stopTour();
+  };
+  addEventListener('pointerdown', input);
+  addEventListener('wheel', input, { passive: true });
+  // H or ?: the keyboard shortcuts that work on this page (only the lines whose buttons exist)
+  let keys: HTMLElement | null = null;
+  function toggleKeys() {
+    if (keys) return (keys.remove(), (keys = null));
+    const primary = document.querySelector('#bar button.primary');
+    const action = (primary?.querySelector('.long') ?? primary)?.textContent?.trim();
+    const rows: [string, string][] = [
+      ...(document.querySelector('#bar button[data-band]') ? [['u g r i z y', 'Change filter'] as [string, string]] : []),
+      ...(action ? [['Space', action] as [string, string]] : []),
+      ...(tour ? [['← →', 'Previous / next view'] as [string, string]] : []),
+      ['F', 'Full screen'],
+      ['P', 'Presentation mode'],
+      ['H', 'Show or hide this list'],
+      ['Esc', 'Close · leave the presentation mode'],
+    ];
+    keys = document.createElement('div');
+    keys.id = 'keys';
+    keys.innerHTML = `<h2>Keyboard shortcuts</h2><dl>${rows.map(([k, t]) => `<dt>${k.split(' ').map((x) => `<kbd>${x}</kbd>`).join(' ')}</dt><dd>${t}</dd>`).join('')}</dl>`;
+    keys.onclick = () => toggleKeys();
+    body.append(keys);
+  }
+
+  addEventListener('keydown', (e) => {
+    input();
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof Element && e.target.closest('input, select, textarea'))) return;
+    const k = e.key;
+    if ('ugrizy'.includes(k) && k.length === 1) click(`#bar button[data-band="${k}"]`);
+    else if (k === ' ') click('#bar button.primary');
+    else if (k === 'ArrowRight') stepView(1);
+    else if (k === 'ArrowLeft') stepView(-1);
+    else if (k === 'f') fullscreen(!document.fullscreenElement);
+    else if (k === 'p') btn.click();
+    else if (k === 'h' || k === '?') toggleKeys();
+    else if (k === 'Escape' && keys) toggleKeys();
+    else if (k === 'Escape' && body.classList.contains('present')) set(false);
+    else return;
+    e.preventDefault();
+  });
+
+  // the tour: only in presentation mode, only when nobody has touched anything for a while
+  setInterval(() => {
+    if (!body.classList.contains('present') || !tour) return;
+    const now = performance.now();
+    if (!touring && now - last > IDLE_S * 1000) {
+      touring = true;
+      nextStep = now;
+      if (hint) {
+        hint.textContent = 'Touch the screen to explore';
+        hint.hidden = false;
+        hint.classList.remove('gone');
+      }
+    }
+    if (touring && now >= nextStep) {
+      stepView(1);
+      nextStep = now + TOUR_STEP_S * 1000;
+    }
+  }, 1000);
+}
 
 export interface ViewerOptions {
   fov: number;
@@ -115,6 +242,7 @@ export function createViewer(o: ViewerOptions) {
       }),
     );
   showHint(canvas);
+  initPresentation();
 
   return { canvas, renderer, scene, camera, controls, composer, onResize };
 }
