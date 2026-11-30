@@ -134,6 +134,10 @@ export function buildTelescope(rubin: Rubin): Telescope {
         count++;
       }
   }
+  // dark shroud between the cell and the centre section: from outside, the M1M3 glass is hidden
+  // (front photo); a cut material, so the cutaway still shows the mirror. 1 cm short of the centre
+  // section's bottom face.
+  cell.add(tube(4.36, 4.4, cellTop, 0.49, MAT.blackCut));
   ota.add(cell);
   L('cell', 'M1M3 mirror cell', '~75 t steel cell. 156 pneumatic actuators + 6 hardpoints push on the glass to correct its shape (active optics). Blowers keep the glass at air temperature.', ocs(0, -4.95, -1.4));
 
@@ -169,6 +173,10 @@ export function buildTelescope(rubin: Rubin): Telescope {
       const side = box(sg * 5.97, 0, (z0 + z1) / 2, 0.94, 2 * (rOut - 0.01), z1 - z0, MAT.paintCut);
       ota.add(side);
     }
+    // frame around the cell: four teal posts from the centre section down to the lower box (front
+    // photo), outside the cell (|x|, |y| ≤ 4.5 m)
+    for (const sx of [-1, 1])
+      for (const sy of [-1, 1]) ota.add(box(sx * 5.05, sy * 3.7, (cellBot - 0.04 + z0 - 0.01) / 2, 0.8, 0.8, z0 - 0.01 - (cellBot - 0.04), MAT.paintCut));
     const a0 = Math.PI;
     const a1 = 2 * Math.PI;
     for (const sg of [-1, 1]) {
@@ -214,7 +222,9 @@ export function buildTelescope(rubin: Rubin): Telescope {
       const hy = 3.2;
       const ch = 0.5;
       const sec = new THREE.Shape();
-      const pts: [number, number][] = [[-hy + ch, zb], [hy - ch, zb], [hy, zb + ch], [hy, zt], [-hy, zt], [-hy, zb + ch]];
+      // tapered toward the bottom (front photo): the lower chamfers are wider than they are high
+      const taper = 1.1;
+      const pts: [number, number][] = [[-hy + taper, zb], [hy - taper, zb], [hy, zb + ch], [hy, zt], [-hy, zt], [-hy, zb + ch]];
       sec.moveTo(pts[0][0], pts[0][1]);
       for (const p of pts.slice(1)) sec.lineTo(p[0], p[1]);
       sec.closePath();
@@ -224,12 +234,15 @@ export function buildTelescope(rubin: Rubin): Telescope {
       bg.translate(-5.75, 0, 0);
       const lb = new THREE.Mesh(bg, MAT.paintCut);
       ota.add(lb);
-      // oval lightening holes along both long faces
+      // lightening holes along both long faces: ovals alternating with triangles pointing up and
+      // down (front photo)
       for (const sy of [-1, 1])
         for (let k = 0; k < 7; k++) {
           const x = -4.5 + k * 1.5;
-          const o = new THREE.Mesh(new THREE.CircleGeometry(0.28, 28), MAT.holeDark);
-          o.scale.set(k % 2 ? 0.8 : 1.1, 1.15, 1);
+          const tri = k % 2 === 1;
+          const o = new THREE.Mesh(new THREE.CircleGeometry(tri ? 0.32 : 0.28, tri ? 3 : 28), MAT.holeDark);
+          if (tri) o.geometry.rotateZ(k % 4 === 1 ? Math.PI / 2 : -Math.PI / 2);
+          else o.scale.set(1.25, 1.1, 1);
           o.position.copy(ocs(x, sy * (hy + 0.01), (zt + zb + ch) / 2));
           o.rotation.y = sy > 0 ? Math.PI : 0;
           ota.add(o);
@@ -262,6 +275,14 @@ export function buildTelescope(rubin: Rubin): Telescope {
   ota.add(annulusMesh(mid.inner, mid.outer, mid.z, MAT.black, 0.03));
   // 3 mm inside the baffle's rim (r = 5.125 m): a flush outer face z-fights with the rim
   ota.add(tube(5.0, mid.outer - 0.003, mid.z - 0.45, mid.z, MAT.paint));
+  // a row of small round lightening holes on its outer face (front photo)
+  for (let k = 0; k < 48; k++) {
+    const a = (k / 48) * Math.PI * 2;
+    const h = new THREE.Mesh(new THREE.CircleGeometry(0.11, 16), MAT.holeDark);
+    h.position.copy(ocs(5.13 * Math.cos(a), 5.13 * Math.sin(a), mid.z - 0.225));
+    h.lookAt(ocs(6 * Math.cos(a), 6 * Math.sin(a), mid.z - 0.225));
+    ota.add(h);
+  }
 
   // ------------------------------------------------------------------ Top-end ring (I-beam: flanges are the two baffles)
   const ter = new THREE.Group();
@@ -270,21 +291,24 @@ export function buildTelescope(rubin: Rubin): Telescope {
   // flanges = the two batoid baffles; the ring itself is unpainted metal (photos)
   ter.add(annulusMesh(up.inner, up.outer, up.z, MAT.bare, 0.04)); // sky-facing flange: bare metal
   ter.add(annulusMesh(lo.inner, lo.outer, lo.z, MAT.black, 0.04)); // lower flange: black baffle
-  // box-section webs perforated with round lightening holes
+  // box-section webs perforated with a row of large round lightening holes (side drawing), one
+  // between each pair of diaphragms
   const webH = up.z - lo.z - 0.04;
   const zMid = (up.z + lo.z) / 2;
-  for (const [rw, holes] of [[4.47, 36], [4.88, 40]] as [number, number][]) {
+  const HOLES = 32;
+  for (const rw of [4.47, 4.88]) {
     const m = (rw > 4.6 ? MAT.paint : MAT.bare).clone();
-    m.alphaMap = perforatedAlpha(holes, 0.6);
+    m.alphaMap = perforatedAlpha(HOLES, 0.78, (2 * Math.PI * rw) / webH);
     m.alphaTest = 0.5;
     m.side = THREE.DoubleSide;
     const web = new THREE.Mesh(new THREE.CylinderGeometry(rw, rw, webH, 256, 1, true), m);
     web.position.y = zMid;
     ter.add(web);
   }
-  // radial diaphragms between the webs
-  for (let k = 0; k < 36; k++) {
-    const a = ((k + 0.5) / 36) * Math.PI * 2;
+  // radial diaphragms between the webs, between the holes (a hole's centre is at a = (i + ½)·2π/32
+  // − π/2 on the cylinder's UVs, so the gaps fall on multiples of 2π/32)
+  for (let k = 0; k < HOLES; k++) {
+    const a = (k / HOLES) * Math.PI * 2;
     const d = box(4.675 * Math.cos(a), 4.675 * Math.sin(a), zMid, 0.4, 0.015, webH, MAT.paint);
     d.rotation.y = a;
     ter.add(d);

@@ -150,16 +150,19 @@ function drawJoints(g: CanvasRenderingContext2D, W: number, H: number, rings: nu
   }
 }
 
-/** Alpha map with a row of round lightening holes (box-section webs of the top-end ring). */
-export function perforatedAlpha(holes: number, holeFrac = 0.62) {
-  return canvasTex('perf' + holes + holeFrac, 2048, 128, (g, w, h) => {
+/**
+ * Alpha map with a row of round lightening holes (box-section webs of the top-end ring). `aspect` is
+ * the length / height of the surface it is wrapped on, so the holes stay round on it.
+ */
+export function perforatedAlpha(holes: number, holeFrac: number, aspect: number) {
+  return canvasTex('perf' + holes + holeFrac + aspect, 2048, 128, (g, w, h) => {
     g.fillStyle = '#fff';
     g.fillRect(0, 0, w, h);
     g.fillStyle = '#000';
     const pitch = w / holes;
     for (let i = 0; i < holes; i++) {
       g.beginPath();
-      g.arc((i + 0.5) * pitch, h / 2, (h * holeFrac) / 2, 0, Math.PI * 2);
+      g.ellipse((i + 0.5) * pitch, h / 2, (w * holeFrac) / 2 / aspect, (h * holeFrac) / 2, 0, 0, Math.PI * 2);
       g.fill();
     }
   }, false);
