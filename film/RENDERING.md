@@ -55,11 +55,13 @@ node tools/film.cjs draft 640x360 15 shots/p6.mp4 34-44   # seulement de 34 à 4
 # b) le master : 1080p, 30 i/s, sans texte (le rendu long)
 node tools/film.cjs master 1920x1080 30              # → shots/film-master.mp4
 
-# c) les titres, chacun en PNG transparent, et le carton final (une minute)
-node tools/film.cjs titles 1920x1080                 # → shots/film-titles/
+# c) les titres, chacun en PNG transparent, et le carton final, en en / fr / es (une minute)
+node tools/film.cjs titles 1920x1080 all             # → shots/film-titles/en/, fr/, es/
 
-# d) l'assemblage master + titres + carton final (environ 5 min)
-node tools/film.cjs compose                          # → shots/film.webm (AV1) + shots/film.mp4 (H.264)
+# d) l'assemblage master + titres + carton final, dans chaque langue (environ 5 min par langue)
+node tools/film.cjs compose shots/film-master.mp4 shots/film all
+#   → shots/film.webm + .mp4 (anglais), shots/film.fr.webm + .mp4, shots/film.es.webm + .mp4
+#   une seule langue : … compose shots/film-master.mp4 shots/film fr
 
 # e) l'extrait en boucle de la page d'accueil, découpé dans le master (une minute)
 node tools/film.cjs loop                             # 31,5 → 42 s → shots/film-loop.webm / .mp4 / .jpg
@@ -87,8 +89,8 @@ segments sont réutilisés.
 
 | Modification | À relancer |
 |---|---|
-| Texte, timing ou langue des titres (`CAPTIONS` dans `src/apps/film.ts`) | `npm run build`, `titles`, `compose` (quelques minutes) |
-| Style des titres ou du carton final (`film/index.html`, `END_CARD` dans `film.ts`) | idem |
+| Texte, timing ou langue des titres (`CAPTION_TEXTS` dans `src/apps/film.ts`, en / fr / es) | `npm run build`, `titles … all`, `compose … all` (quelques minutes par langue), puis téléverser les six vidéos |
+| Style des titres ou du carton final (`film/3d/index.html`, `END_CARD_TEXTS` dans `film.ts`) | idem |
 | Passage de l'extrait en boucle | `loop 30-40` (début-fin en secondes), sans rien d'autre |
 | Scène, caméra, temps, modèles 3D | `npm run build`, `rm -rf shots/film-master`, `master`, puis `compose` |
 | Qualité ou poids des fichiers finaux | `compose` seulement : ajuster `-crf` dans `compose()` de `tools/film.cjs` (AV1 : 35 ; MP4 : 20 ; plus haut = plus léger) |

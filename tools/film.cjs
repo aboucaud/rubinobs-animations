@@ -7,10 +7,12 @@
 //   node tools/film.cjs master [WxH] [fps]                      the long render: clean video, no text
 //        → shots/film-master.mp4 (near-lossless). Rendered in 4 s segments into shots/film-master/,
 //          so an interrupted render resumes where it stopped (just run it again).
-//   node tools/film.cjs titles [WxH]                            each title alone, transparent
-//        → shots/film-titles/title-<i>.png + titles.json (timings)
-//   node tools/film.cjs compose [master.mp4] [out base]         master + titles → final videos
-//        → shots/film.webm (AV1, for the web) and shots/film.mp4 (H.264, plays everywhere)
+//   node tools/film.cjs titles [WxH] [lang]                     each title alone, transparent
+//        → shots/film-titles/<lang>/title-<i>.png + titles.json (timings) + the closing card
+//   node tools/film.cjs compose [master.mp4] [out base] [lang]  master + titles → final videos
+//        → shots/film.webm (AV1, for the web) and shots/film.mp4 (H.264, plays everywhere);
+//          other languages: shots/film.fr.webm, shots/film.fr.mp4, …
+//   lang: en (default), fr, es, or all (the three, one after the other)
 //   node tools/film.cjs loop [from-to] [out base]               short text-free loop for the home page
 //        → shots/film-loop.webm / .mp4 / .jpg (default 31.5-42 s, 1280×720)
 // A title change only needs `titles` + `compose` (minutes), never a new `master` (hours).
@@ -93,20 +95,35 @@ async function master([size = '1920x1080', fps = '30']) {
   console.log('wrote shots/film-master.mp4');
 }
 
-async function titles([size = '1920x1080']) {
-  const dir = 'shots/film-titles';
+const LANGS = ['en', 'fr', 'es'];
+/** `lang` → the languages to make: one of LANGS, or all of them */
+function langs(lang) {
+  if (lang === 'all') return LANGS;
+  if (!LANGS.includes(lang)) throw new Error(`unknown language "${lang}": use ${LANGS.join(', ')} or all`);
+  return [lang];
+}
+const titlesDir = (lang) => `shots/film-titles/${lang}`;
+/** final video names: shots/film.webm in English, shots/film.fr.webm in French… (src/media.ts) */
+const videoBase = (outBase, lang) => (lang === 'en' ? outBase : `${outBase}.${lang}`);
+
+async function titles([size = '1920x1080', lang = 'en']) {
+  for (const l of langs(lang)) await titlesFor(size, l);
+}
+
+async function titlesFor(size, lang) {
+  const dir = titlesDir(lang);
   fs.mkdirSync(dir, { recursive: true });
-  const { b, p } = await openFilm(size, 'capture');
+  const { b, p } = await openFilm(size, `capture&lang=${lang}`);
   const caps = await p.evaluate(() => window.__film.captions);
   await b.close();
   for (let i = 0; i < caps.length; i++) {
-    const t = await openFilm(size, `title=${i}`);
+    const t = await openFilm(size, `title=${i}&lang=${lang}`);
     await t.p.screenshot({ path: path.join(dir, `title-${i}.png`), omitBackground: true });
     await t.b.close();
   }
   fs.writeFileSync(path.join(dir, 'titles.json'), JSON.stringify(caps.map(([a, b2, text], i) => ({ from: a, to: b2, text, file: `title-${i}.png` })), null, 1));
   // closing card (storyboard D5), opaque
-  const e = await openFilm(size, 'endcard');
+  const e = await openFilm(size, `endcard&lang=${lang}`);
   const card = await e.p.evaluate(() => window.__film.endCard);
   await e.p.screenshot({ path: path.join(dir, 'endcard.png') });
   await e.b.close();
@@ -114,8 +131,11 @@ async function titles([size = '1920x1080']) {
   console.log(`wrote ${caps.length} titles and the end card in ${dir}`);
 }
 
-function compose([masterFile = 'shots/film-master.mp4', outBase = 'shots/film']) {
-  const dir = 'shots/film-titles';
+function compose([masterFile = 'shots/film-master.mp4', outBase = 'shots/film', lang = 'en']) {
+  for (const l of langs(lang)) composeFor(masterFile, videoBase(outBase, l), titlesDir(l));
+}
+
+function composeFor(masterFile, outBase, dir) {
   const caps = JSON.parse(fs.readFileSync(path.join(dir, 'titles.json'), 'utf8'));
   const inputs = ['-i', masterFile];
   const chain = [];

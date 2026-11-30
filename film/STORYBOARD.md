@@ -227,15 +227,28 @@ de la page télescope), puis plan quasi fixe jusqu'à la fin.
   La vraie procédure d'installation reste à reproduire si tu le souhaites.
 - **D2 — Lentilles et filtre au plan 7** : réglée en v3 (visibles pendant la traversée, puis fondu).
 - **D3 — Fluidité** : réglée en v3 (trajectoire lissée).
-- **D4 — Titres** : réglée. Anglais seulement pour l'instant (traduction plus tard, avec le site).
-  Textes validés (`CAPTIONS` dans `film.ts`), police un peu plus grande (3,1 % de la hauteur) :
-  1. The LSSTCam filter changer swaps the g filter for r (10× faster than reality)
+- **D4 — Titres** : réglée. En anglais, français et espagnol depuis le 30 nov. 2026, une vidéo par
+  langue (`film.webm`, `film.fr.webm`, `film.es.webm` ; le site prend celle de sa langue, l'anglaise
+  sinon). Noms officiels des kits de presse (« LSST Camera », « Simonyi Survey Telescope » ; en
+  espagnol, ceux du kit chilien). Textes dans `CAPTION_TEXTS` (`film.ts`), police de 3,1 % de la
+  hauteur, une ligne chacun en 1920×1080 dans les trois langues :
+  1. The LSST Camera’s filter changer swaps the g filter for r (10× faster than reality)
+     · L’échangeur de filtres de la caméra LSST remplace le filtre g par le r (10× plus vite qu’en réalité)
+     · El sistema de intercambio de filtros cambia el filtro g por el r (10× más rápido que en la realidad)
   2. It sits inside the largest digital camera ever built for astronomy
-  3. LSSTCam is installed on the Simonyi telescope with its 8.4 m main mirror
+     · Il se trouve dans la plus grande caméra numérique jamais construite pour l’astronomie
+     · Está dentro de la cámara digital más grande jamás construida para la astronomía
+  3. The LSST Camera is installed on the Simonyi Survey Telescope, with its 8.4 m main mirror
+     · La caméra LSST est installée sur le télescope de relevé Simonyi et son miroir principal de 8,4 m
+     · La Cámara LSST se instala en el Telescopio de Investigación Simonyi, con su espejo primario de 8,4 m
   4. Let’s follow light coming from a star, bouncing off the three mirrors
+     · Suivons la lumière d’une étoile, qui rebondit sur les trois miroirs
+     · Sigamos la luz de una estrella, que se refleja en los tres espejos
   5. …then through the lenses and filter, down to the 3.2-gigapixel focal plane
+     · …puis traverse les lentilles et le filtre jusqu’au plan focal de 3,2 gigapixels
+     · …y luego atraviesa las lentes y el filtro hasta el plano focal de 3,2 gigapíxeles
 - **D5 — Début et fin** : réglée. Pas de carton au début. Carton final de 3 s (fondu enchaîné de
-  0,5 s) : « Vera C. Rubin Observatory », une ligne de description et l'adresse du site
+  0,5 s) : « NSF–DOE Vera C. Rubin Observatory » (traduit avec le reste), une ligne de description et l'adresse du site
   (`END_CARD` dans `film.ts`), et en bas, en petit et en gris, « Animation: Alexandre Boucaud (CNRS, IN2P3) ». Logo Rubin seulement si la vidéo est approuvée. Film : 47 s au total.
 - **D6 — Durée** : réglée, 44 s.
 - **D7 — Extrait court** : réglée. 31,5 → 42 s (de M2/M3 jusqu'aux CCD, 10,5 s), sans titre, léger
