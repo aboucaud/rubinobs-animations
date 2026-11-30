@@ -1,42 +1,47 @@
-// Azimuth part of the Telescope Mount Assembly (schematic, from on-site photos): a low teal
-// azimuth platform with two cradles in which the elevation rings ride on hydrostatic pads,
-// flanked by light-grey sloped floor covers.
+// Azimuth part of the Telescope Mount Assembly (schematic, from on-site photos and the TMA side
+// drawing): a low azimuth platform carrying, on each side and outside the elevation rings, a grey
+// yoke whose inclined legs hold the elevation bearing on the axis. Under each ring, a low grey
+// drive housing (the rings carry the drive track, not the weight).
 import * as THREE from 'three';
 import { MAT } from './materials';
+import { beam } from './util';
+import { mergeStatic } from './optimize';
 
 export const AXIS_HEIGHT = 7.0; // elevation axis above the azimuth floor (APPROX)
-const R_RING = 6.25;
+// the elevation rings occupy |x| 5.75–6.45 and sweep a 6.25 m disc about the axis: the yokes stay
+// outside it, from 6.7 m (the telescope's hub ends at 6.65 m)
+const YOKE_IN = 6.7;
+const YOKE_OUT = 7.7;
 
 export function buildAzimuth(): THREE.Group {
   const g = new THREE.Group();
-  // own material: the telescope page fades it when seen from below
-  const plat = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.4, 0.6, 96), MAT.paint.clone());
+  // own material: the telescope page fades it when seen from below. 9 m radius: wide enough for
+  // the yokes' legs (the drawing spans ~17 m)
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(9.0, 9.2, 0.6, 96), MAT.paint.clone());
   plat.name = 'platform';
   plat.position.y = -0.3;
   g.add(plat);
-  const cover = new THREE.MeshStandardMaterial({ color: 0xb9bcb8, metalness: 0.3, roughness: 0.6 });
-  const gap = AXIS_HEIGHT - R_RING; // space between platform and ring bottom
+  const grey = new THREE.MeshStandardMaterial({ color: 0xb9bcb8, metalness: 0.3, roughness: 0.6 });
+  const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
   for (const sg of [-1, 1]) {
-    // cradle: block whose top follows the ring curvature over ±25°
-    const shape = new THREE.Shape();
-    const span = 0.45;
-    shape.moveTo(-R_RING * Math.sin(span) - 0.4, 0);
-    shape.lineTo(R_RING * Math.sin(span) + 0.4, 0);
-    for (let i = 0; i <= 24; i++) {
-      const a = span - (2 * span * i) / 24;
-      shape.lineTo(R_RING * Math.sin(a), AXIS_HEIGHT - (R_RING + 0.05) * Math.cos(a));
-    }
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 1.1, bevelEnabled: false, curveSegments: 24 });
-    geo.rotateY(Math.PI / 2);
-    const m = new THREE.Mesh(geo, MAT.paint);
-    m.position.x = sg * 6.1 - 0.55;
-    g.add(m);
-    // sloped light-grey floor covers outside the rings
-    const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.25, 7), cover);
-    w.position.set(sg * 7.4, gap * 0.6, 0);
-    w.rotation.z = sg * 0.35;
-    g.add(w);
+    const xc = (sg * (YOKE_IN + YOKE_OUT)) / 2;
+    const wx = YOKE_OUT - YOKE_IN;
+    // elevation bearing housing, on the axis
+    const housing = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, wx, 48), grey);
+    housing.rotation.z = Math.PI / 2;
+    housing.position.set(xc, AXIS_HEIGHT, 0);
+    g.add(housing);
+    // two inclined legs from the platform up to the housing (the grey wedges of the front photos),
+    // a central column under the bearing and a tie between the legs
+    for (const sz of [-1, 1]) g.add(beam(v(xc, 0, sz * 4.4), v(xc, AXIS_HEIGHT - 0.9, sz * 0.95), wx, 0.9, grey));
+    g.add(beam(v(xc, 0, 0), v(xc, AXIS_HEIGHT - 1.3, 0), wx * 0.9, 1.2, grey));
+    g.add(beam(v(xc, 2.4, -3.1), v(xc, 2.4, 3.1), wx * 0.8, 0.45, grey));
+    // drive housing under the ring (its bottom is 0.75 m above the platform); narrower than the
+    // ring, so the tube's lower box (|x| ≤ 5.75 m) never sweeps through it
+    const drive = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.55, 2.6), grey);
+    drive.position.set(sg * 6.1, 0.275, 0);
+    g.add(drive);
   }
+  mergeStatic(g, [plat]);
   return g;
 }

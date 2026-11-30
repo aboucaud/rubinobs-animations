@@ -153,12 +153,13 @@ export function buildTelescope(rubin: Rubin): Telescope {
     // inner black baffle surface
     ota.add(tube(4.29, 4.301, z0, z1, MAT.blackCut));
     // ---------------------------------------------------------------- elevation rings + lower cross-box (photos)
-    // Two half-rings centred on the elevation axis carry the whole tube and roll in the azimuth
-    // cradles. They stop at the elevation axis: there are no arches above it. A teal box
-    // with oval lightening holes closes the bottom under the dark-grey mirror cell.
+    // Two half-rings centred on the elevation axis carry the drive track. They stop at the elevation
+    // axis: there are no arches above it. Each is a rim joined by radial spokes to a hub on the axis,
+    // which turns in the yoke's bearing (mount.ts). A teal box with oval lightening holes closes the
+    // bottom under the dark-grey mirror cell.
     const zAx = ELEV_AXIS_ABOVE_M1;
     const rOut = 6.25;
-    const rIn = 5.45;
+    const rIn = 5.65;
     const a0 = Math.PI;
     const a1 = 2 * Math.PI;
     for (const sg of [-1, 1]) {
@@ -179,10 +180,21 @@ export function buildTelescope(rubin: Rubin): Telescope {
       // round lightening holes, drawn as dark discs on both faces
       for (let deg = 190; deg <= 350; deg += 20) {
         const a = (deg * Math.PI) / 180;
-        const hole = new THREE.Mesh(new THREE.CircleGeometry(0.26, 24), MAT.holeDark);
+        const hole = new THREE.Mesh(new THREE.CircleGeometry(0.2, 24), MAT.holeDark);
         hole.rotation.y = (sg * Math.PI) / 2;
-        hole.position.copy(ocs(sg * 6.46, 5.85 * Math.cos(a), zAx + 5.85 * Math.sin(a)));
+        hole.position.copy(ocs(sg * 6.46, 5.95 * Math.cos(a), zAx + 5.95 * Math.sin(a)));
         ota.add(hole);
+      }
+      // hub on the elevation axis (it ends at 6.65 m, short of the yoke's bearing at 6.7 m) and five
+      // radial spokes, slightly thinner than the rim so their faces do not z-fight with it
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 1.05, 48), MAT.paintCut);
+      hub.rotation.z = Math.PI / 2;
+      hub.position.set(sg * 6.125, zAx, 0);
+      ota.add(hub);
+      for (let deg = 200; deg <= 340; deg += 35) {
+        const a = (deg * Math.PI) / 180;
+        const at = (r: number) => ocs(sg * 6.1, r * Math.cos(a), zAx + r * Math.sin(a));
+        ota.add(beam(at(1.0), at(5.7), 0.5, 0.32, MAT.paintCut));
       }
     }
     {
@@ -215,19 +227,21 @@ export function buildTelescope(rubin: Rubin): Telescope {
     }
   }
 
-  // ------------------------------------------------------------------ Top-end assembly piers (APPROX, 4 X-braced trusses)
+  // ------------------------------------------------------------------ Top-end assembly piers (APPROX)
   const piers = new THREE.Group();
   const zP0 = 2.878;
   const zP1 = 7.263;
-  // round teal tubes in V pairs (photos), from the centre section up to the top-end ring
+  // a large V of round teal tubes on each face (front photo, side drawing): both tubes of a face
+  // start side by side at the middle of the centre section and climb, splaying out, to the top-end
+  // ring at the corners, where they meet the tubes of the next face
   for (let k = 0; k < 4; k++) {
-    const a = Math.PI / 4 + (k * Math.PI) / 2;
+    const a = (k * Math.PI) / 2;
     const P = (da: number, z: number, rr: number) => ocs(rr * Math.cos(a + da), rr * Math.sin(a + da), z);
     for (const sg of [-1, 1]) {
-      piers.add(cylinderBetween(P(sg * 0.32, zP0, 5.05), P(sg * 0.04, zP1, 4.85), 0.24, MAT.paint, 20));
-      // end plates
+      piers.add(cylinderBetween(P(sg * 0.1, zP0, 5.2), P(sg * 0.7, zP1, 4.95), 0.27, MAT.paint, 20));
+      // end plate on the centre section
       const plate = box(0, 0, 0, 0.7, 0.7, 0.12, MAT.paint);
-      plate.position.copy(P(sg * 0.32, zP0 + 0.06, 5.05));
+      plate.position.copy(P(sg * 0.1, zP0 + 0.06, 5.2));
       piers.add(plate);
     }
   }
