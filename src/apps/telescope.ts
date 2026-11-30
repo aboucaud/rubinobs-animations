@@ -83,8 +83,8 @@ const azimuth = buildAzimuth();
 azGroup.add(azimuth);
 // people for scale, standing on the azimuth platform in front of the mirror cell (they turn with it), below
 // the optics in the default views and at least 2 m under the elevation structure at any elevation
-azGroup.add(buildHuman(new THREE.Vector3(3.3, 0, 5.4), new THREE.Vector3(0, 0, 0), 1.78));
-azGroup.add(buildHuman(new THREE.Vector3(2.4, 0, 5.9), new THREE.Vector3(3.3, 0, 5.4), 1.65));
+azGroup.add(buildHuman(new THREE.Vector3(3.3, 0, 6.3), new THREE.Vector3(0, 0, 0), 1.78));
+azGroup.add(buildHuman(new THREE.Vector3(2.4, 0, 6.8), new THREE.Vector3(3.3, 0, 6.3), 1.65));
 const pier = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 15.65, 96, 1, true), MAT.concrete);
 pier.position.y = -0.6 - 15.65 / 2;
 scene.add(pier);
