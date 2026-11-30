@@ -152,6 +152,13 @@ export function buildTelescope(rubin: Rubin): Telescope {
     ota.add(cs);
     // inner black baffle surface
     ota.add(tube(4.29, 4.301, z0, z1, MAT.blackCut));
+    // side blocks: the centre section widens on each side into the plane of the elevation ring, over
+    // the ring's whole span, so the half-rings end on it (front and side photos) instead of in the
+    // air. 1 cm inside the ring's outer face and ends, to avoid coplanar faces with it.
+    for (const sg of [-1, 1]) {
+      const side = box(sg * 5.97, 0, (z0 + z1) / 2, 0.94, 12.48, z1 - z0, MAT.paintCut);
+      ota.add(side);
+    }
     // ---------------------------------------------------------------- elevation rings + lower cross-box (photos)
     // Two half-rings centred on the elevation axis carry the drive track. They stop at the elevation
     // axis: there are no arches above it. Each is a rim joined by radial spokes to a hub on the axis,
@@ -231,17 +238,17 @@ export function buildTelescope(rubin: Rubin): Telescope {
   const piers = new THREE.Group();
   const zP0 = 2.878;
   const zP1 = 7.263;
-  // a large V of round teal tubes on each face (front photo, side drawing): both tubes of a face
-  // start side by side at the middle of the centre section and climb, splaying out, to the top-end
-  // ring at the corners, where they meet the tubes of the next face
+  // a V of round teal tubes on each face (front photo, side drawing): the two tubes of a face start
+  // either side of the middle of the centre section and climb, splaying out, to the top-end ring
+  // near the corners, where they meet the tubes of the next face
   for (let k = 0; k < 4; k++) {
     const a = (k * Math.PI) / 2;
     const P = (da: number, z: number, rr: number) => ocs(rr * Math.cos(a + da), rr * Math.sin(a + da), z);
     for (const sg of [-1, 1]) {
-      piers.add(cylinderBetween(P(sg * 0.1, zP0, 5.2), P(sg * 0.7, zP1, 4.95), 0.27, MAT.paint, 20));
+      piers.add(cylinderBetween(P(sg * 0.28, zP0, 5.2), P(sg * 0.72, zP1, 4.95), 0.27, MAT.paint, 20));
       // end plate on the centre section
       const plate = box(0, 0, 0, 0.7, 0.7, 0.12, MAT.paint);
-      plate.position.copy(P(sg * 0.1, zP0 + 0.06, 5.2));
+      plate.position.copy(P(sg * 0.28, zP0 + 0.06, 5.2));
       piers.add(plate);
     }
   }

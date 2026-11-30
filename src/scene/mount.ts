@@ -1,5 +1,5 @@
 // Azimuth part of the Telescope Mount Assembly (schematic, from on-site photos and the TMA side
-// drawing): a low azimuth platform carrying, on each side and outside the elevation rings, a grey
+// drawing): a low azimuth platform carrying, on each side and outside the elevation rings, a steel
 // yoke whose inclined legs hold the elevation bearing on the axis. Under each ring, a low grey
 // drive housing (the rings carry the drive track, not the weight).
 import * as THREE from 'three';
@@ -21,7 +21,8 @@ export function buildAzimuth(): THREE.Group {
   plat.name = 'platform';
   plat.position.y = -0.3;
   g.add(plat);
-  const grey = new THREE.MeshStandardMaterial({ color: 0xb9bcb8, metalness: 0.3, roughness: 0.6 });
+  // bare steel, darker than the light-grey covers
+  const grey = new THREE.MeshStandardMaterial({ color: 0x5a5f63, metalness: 0.55, roughness: 0.5 });
   const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
   for (const sg of [-1, 1]) {
     const xc = (sg * (YOKE_IN + YOKE_OUT)) / 2;
@@ -31,12 +32,12 @@ export function buildAzimuth(): THREE.Group {
     housing.rotation.z = Math.PI / 2;
     housing.position.set(xc, AXIS_HEIGHT, 0);
     g.add(housing);
-    // two inclined legs from the platform up to the housing (the grey wedges of the front photos),
+    // two inclined legs from the platform up to the housing (the steel wedges of the front photo),
     // a central column under the bearing and a tie between the legs
     for (const sz of [-1, 1]) g.add(beam(v(xc, 0, sz * 4.4), v(xc, AXIS_HEIGHT - 0.9, sz * 0.95), wx, 0.9, grey));
     g.add(beam(v(xc, 0, 0), v(xc, AXIS_HEIGHT - 1.3, 0), wx * 0.9, 1.2, grey));
     g.add(beam(v(xc, 2.4, -3.1), v(xc, 2.4, 3.1), wx * 0.8, 0.45, grey));
-    // drive housing under the ring (its bottom is 0.75 m above the platform); narrower than the
+    // steel drive housing under the ring (its bottom is 0.75 m above the platform); narrower than the
     // ring, so the tube's lower box (|x| ≤ 5.75 m) never sweeps through it
     const drive = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.55, 2.6), grey);
     drive.position.set(sg * 6.1, 0.275, 0);
