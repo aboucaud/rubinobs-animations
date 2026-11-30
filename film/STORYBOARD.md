@@ -233,7 +233,7 @@ de la page télescope), puis plan quasi fixe jusqu'à la fin.
   espagnol, ceux du kit chilien). Textes dans `CAPTION_TEXTS` (`film.ts`), police de 3,1 % de la
   hauteur, une ligne chacun en 1920×1080 dans les trois langues :
   1. The LSST Camera’s filter changer swaps the g filter for r (10× faster than reality)
-     · L’échangeur de filtres de la caméra LSST remplace le filtre g par le r (10× plus vite qu’en réalité)
+     · Le changeur de filtres de la caméra LSST remplace le filtre g par le r (10× plus vite qu’en réalité)
      · El sistema de intercambio de filtros cambia el filtro g por el r (10× más rápido que en la realidad)
   2. It sits inside the largest digital camera ever built for astronomy
      · Il se trouve dans la plus grande caméra numérique jamais construite pour l’astronomie

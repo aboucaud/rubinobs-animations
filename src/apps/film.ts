@@ -180,7 +180,7 @@ const CAM_CENTRE = 5.25; // OCS z of the middle of the camera: pivot when it tur
 const CAPTION_TEXTS: [number, number, Texts][] = [
   [0, 9.2, {
     en: 'The LSST Camera’s filter changer swaps the g filter for r (10× faster than reality)',
-    fr: 'L’échangeur de filtres de la caméra LSST remplace le filtre g par le r (10× plus vite qu’en réalité)',
+    fr: 'Le changeur de filtres de la caméra LSST remplace le filtre g par le r (10× plus vite qu’en réalité)',
     es: 'El sistema de intercambio de filtros cambia el filtro g por el r (10× más rápido que en la realidad)',
   }],
   [9.2, 20, {
