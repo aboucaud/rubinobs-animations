@@ -23,13 +23,28 @@ const NOTEXT = QUERY.has('notext');
 const TITLE = QUERY.get('title');
 // ?endcard: the closing card alone (opaque), appended after the film by tools/film.cjs compose
 const ENDCARD = QUERY.has('endcard');
+// ?lang=fr|es: the language of the titles and the closing card (English by default). The page
+// itself stays in English (data-no-translate): its texts are only rendered into the video.
+type FilmLang = 'en' | 'fr' | 'es';
+type Texts = Record<FilmLang, string>;
+const LANG: FilmLang = (['en', 'fr', 'es'] as const).find((l) => l === QUERY.get('lang')) ?? 'en';
 /** closing card (storyboard D5): no official Rubin logo until the film is approved */
+const END_CARD_TEXTS = {
+  title: { en: 'NSF–DOE Vera C. Rubin Observatory', fr: 'Observatoire Vera C. Rubin NSF–DOE', es: 'Observatorio Vera C. Rubin de NSF–DOE' } as Texts,
+  subtitle: {
+    en: 'Interactive animations of the Simonyi Survey Telescope and the LSST Camera',
+    fr: 'Animations interactives du télescope de relevé Simonyi et de la caméra LSST',
+    es: 'Animaciones interactivas del Telescopio de Investigación Simonyi y de la Cámara LSST',
+  } as Texts,
+  // small, at the bottom of the card
+  credit: { en: 'Animation: Alexandre Boucaud (CNRS, IN2P3)', fr: 'Animation : Alexandre Boucaud (CNRS, IN2P3)', es: 'Animación: Alexandre Boucaud (CNRS, IN2P3)' } as Texts,
+};
 const END_CARD = {
   seconds: 3,
-  title: 'Vera C. Rubin Observatory',
-  subtitle: 'Interactive animations of the Simonyi Survey Telescope and the LSST Camera',
+  title: END_CARD_TEXTS.title[LANG],
+  subtitle: END_CARD_TEXTS.subtitle[LANG],
   url: 'aboucaud.github.io/rubinobs-animations',
-  credit: 'Animation: Alexandre Boucaud (CNRS, IN2P3)', // small, at the bottom of the card
+  credit: END_CARD_TEXTS.credit[LANG],
 };
 
 // ---------------------------------------------------------------- scene (as on the telescope page)
@@ -161,13 +176,35 @@ const FES_SPEED = 10;
 const CAM_CENTRE = 5.25; // OCS z of the middle of the camera: pivot when it turns upright
 
 // titles, shown alone at the top of the frame (storyboard v2)
-const CAPTIONS: [number, number, string][] = [
-  [0, 9.2, 'The LSSTCam filter changer swaps the g filter for r (10× faster than reality)'],
-  [9.2, 20, 'It sits inside the largest digital camera ever built for astronomy'],
-  [20, 28, 'LSSTCam is installed on the Simonyi telescope with its 8.4 m main mirror'],
-  [28, 34.5, 'Let’s follow light coming from a star, bouncing off the three mirrors'],
-  [34.5, 44, '…then through the lenses and filter, down to the 3.2-gigapixel focal plane'],
+// titles (storyboard D4), in the three languages of the site; official names from the media kits
+const CAPTION_TEXTS: [number, number, Texts][] = [
+  [0, 9.2, {
+    en: 'The LSST Camera’s filter changer swaps the g filter for r (10× faster than reality)',
+    fr: 'Le changeur de filtres de la caméra LSST remplace le filtre g par le r (10× plus vite qu’en réalité)',
+    es: 'El sistema de intercambio de filtros cambia el filtro g por el r (10× más rápido que en la realidad)',
+  }],
+  [9.2, 20, {
+    en: 'It sits inside the largest digital camera ever built for astronomy',
+    fr: 'Il se trouve dans la plus grande caméra numérique jamais construite pour l’astronomie',
+    es: 'Está dentro de la cámara digital más grande jamás construida para la astronomía',
+  }],
+  [20, 28, {
+    en: 'The LSST Camera is installed on the Simonyi Survey Telescope, whose main mirror is 8.4 m across',
+    fr: 'La caméra LSST est installée sur le télescope de relevé Simonyi, dont le miroir principal mesure 8,4 m',
+    es: 'La Cámara LSST se instala en el Telescopio de Investigación Simonyi, cuyo espejo primario mide 8,4 m',
+  }],
+  [28, 34.5, {
+    en: 'Let’s follow light coming from a star, bouncing off the three mirrors',
+    fr: 'Suivons la lumière d’une étoile, qui rebondit sur les trois miroirs',
+    es: 'Sigamos la luz de una estrella, que se refleja en los tres espejos',
+  }],
+  [34.5, 44, {
+    en: '…then through the lenses and filter, down to the 3.2-gigapixel focal plane',
+    fr: '…puis traverse les lentilles et le filtre jusqu’au plan focal de 3,2 gigapixels',
+    es: '…y luego atraviesa las lentes y el filtro hasta el plano focal de 3,2 gigapíxeles',
+  }],
 ];
+const CAPTIONS: [number, number, string][] = CAPTION_TEXTS.map(([a, b, t]) => [a, b, t[LANG]]);
 
 // Plan 2: each part slides in from `dz` metres away along the optical axis (OCS z: + = towards the
 // back of the camera) or, for the shutter, from `dx` metres away across it (OCS +x: the left of the

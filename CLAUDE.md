@@ -170,14 +170,16 @@ close-up. The film reuses the scene builders, so model changes show up in it for
 it re-applies its part visibility after `cam.update()` (see the pitfall above).
 Final videos are built in two stages (`tools/film.cjs`): `master` renders the film once, without text
 (`film/3d/?notext`), in resumable 4 s segments; `titles` + `compose` then add the titles with ffmpeg, so
-title or language changes cost minutes, not a new 3D render. Only scene changes need a new `master`.
+title or language changes cost minutes, not a new 3D render. Titles and closing card exist in English,
+French and Spanish (`CAPTION_TEXTS`, `END_CARD_TEXTS`; `film/3d/?lang=fr`), one video per language
+(`film.webm`, `film.fr.webm`, `film.es.webm`): `media.ts` offers the page's language first, then English. Only scene changes need a new `master`.
 Local rendering guide (dependencies, commands, what to rerun after which change): `film/RENDERING.md`;
 keep it in sync with `tools/film.cjs`.
 On the site, `film/` plays the rendered video and the landing page's banner a 10 s loop of it
 (`mountVideo` in `src/media.ts`: AV1 then H.264, poster only with `prefers-reduced-motion`). The
 videos are **hosted outside the repository** (they would grow the git history at every render): only
 their addresses, all in `src/media.ts`, and the posters (`src/media/`) are in git. After a new
-render, upload `shots/film.*` and `shots/film-loop.*` there; replace the posters only if the scene changed.
+render, upload `shots/film.*` (the three languages) and `shots/film-loop.*` there; replace the posters only if the scene changed.
 
 ## Tools
 
