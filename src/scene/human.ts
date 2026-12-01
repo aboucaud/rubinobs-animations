@@ -40,6 +40,18 @@ let shared: THREE.BufferGeometry | undefined;
  * A standing person `height` metres tall (1.75 m reference figure) at `pos`, turned to face `lookAt`.
  * `material` lets a page clip the figure with its cutaway planes.
  */
+/**
+ * The two people for scale on the azimuth platform (telescope page and film), in front of the mirror
+ * cell; they turn with the azimuth. They stay clear of the tube at every elevation: at the horizon
+ * the top-end ring passes 0.6 m above their heads.
+ */
+export function scalePeople(): THREE.Mesh[] {
+  return [
+    buildHuman(new THREE.Vector3(3.3, 0, 6.3), new THREE.Vector3(0, 0, 0), 1.78),
+    buildHuman(new THREE.Vector3(2.4, 0, 6.8), new THREE.Vector3(3.3, 0, 6.3), 1.65),
+  ];
+}
+
 export function buildHuman(pos: THREE.Vector3, lookAt: THREE.Vector3, height = 1.75, material: THREE.Material = HUMAN_MAT) {
   const m = new THREE.Mesh((shared ??= figureGeometry()), material);
   m.scale.setScalar(height / 1.75);

@@ -43,6 +43,7 @@ Everything the animations are built from. Keep this list up to date when a new s
 Used only to sample colours and shapes; no pixel of these images is in the site.
 
 - On-site photos of the summit, dome, TMA and LSSTCam, LSSTCam CAD views and a satellite view of the summit (provided by Alexandre Boucaud)
+- Side drawing of the TMA at zenith and photos of the mount from the front (at zenith) and the side (near the horizon): yokes, elevation rings, top-end tubes, cell frame (provided by Alexandre Boucaud, Nov 2026)
 - CNRS animation of the LSSTCam filter exchanger and IN2P3 LSST camera posters (carousel ring Ø 1400 mm, 550 teeth)
 - Photo of an autochanger side plate (groove and ball-screw layout)
 - Cutaway drawing of the observatory by Alexandra Claraz
