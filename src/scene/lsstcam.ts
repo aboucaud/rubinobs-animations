@@ -40,7 +40,7 @@ export interface LSSTCam {
   focalPlaneImage: { canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; mesh: THREE.Mesh };
 }
 
-export interface CamState extends FESState {
+interface CamState extends FESState {
   shutterA: number; // coverage fraction of blade stack A (+x side), 0 = stowed, 1 = closed
   shutterB: number;
   explode: number;

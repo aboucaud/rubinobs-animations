@@ -10,7 +10,7 @@ export const BANDS: Band[] = ['u', 'g', 'r', 'i', 'z', 'y'];
 type BandData = { wavelength: number; n_silica: number; surfaces: SurfaceSpec[] };
 const P = prescription as unknown as Record<Band, BandData>;
 
-export interface Obscuration {
+interface Obscuration {
   name: string;
   z: number;
   /** returns true if (x,y) on the plane z is blocked */
@@ -241,7 +241,7 @@ export class Rubin {
   }
 }
 
-export interface StarOptions {
+interface StarOptions {
   rings?: number;
   perRing?: number;
   startZ?: number;
