@@ -12,13 +12,13 @@ const BASE = `http://localhost:${PORT}/`;
 // [path, what "ready" means]
 const PAGES = [
   ['', 'static'],
-  ['about/', 'static'],
-  ['film/', 'static'],
-  ['telescope/', 'frame'],
-  ['camera/', 'frame'],
-  ['filters/', 'frame'],
-  ['observatory/', 'frame'],
-  ['film/3d/', 'film'],
+  ['about.html', 'static'],
+  ['film.html', 'static'],
+  ['telescope.html', 'frame'],
+  ['camera.html', 'frame'],
+  ['filters.html', 'frame'],
+  ['observatory.html', 'frame'],
+  ['film-3d.html', 'film'],
 ];
 const LANGS = ['en', 'fr', 'es'];
 

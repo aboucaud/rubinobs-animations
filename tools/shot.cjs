@@ -1,7 +1,7 @@
 // Screenshot helper (software WebGL), against `npm run preview` (port 4173).
 // usage: node tools/shot.cjs <page> <name> [js to eval] [wait ms] [WxH | phone | phone-land]
-//   e.g. node tools/shot.cjs telescope/ overview "__rubin.goView('Focal plane')" 4000
-//        node tools/shot.cjs filters/ filters-phone "" 4000 phone
+//   e.g. node tools/shot.cjs telescope.html overview "__rubin.goView('Focal plane')" 4000
+//        node tools/shot.cjs filters.html filters-phone "" 4000 phone
 // `phone` (390x844) and `phone-land` (844x390) emulate a touch phone. CHROME=/path/to/chrome uses
 // that browser instead of playwright's own download (needed where that download is blocked).
 // Writes shots/<name>.png and prints console errors/warnings of the page.

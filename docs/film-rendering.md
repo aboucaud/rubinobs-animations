@@ -1,8 +1,8 @@
 # Produire la vidéo localement
 
-Guide pas à pas pour rendre le film (`film/`) sur ta machine, de l'installation aux fichiers finaux.
+Guide pas à pas pour rendre le film (`film.html`) sur ta machine, de l'installation aux fichiers finaux.
 Le script de référence est `tools/film.cjs`. Le contenu du film (plans, temps, titres) est décrit
-dans `film/STORYBOARD.md`.
+dans `docs/film-storyboard.md`.
 
 ## 1. Dépendances
 
@@ -38,8 +38,8 @@ npm run build      # vérification TypeScript + build dans dist/
 npm run preview    # sert dist/ sur http://localhost:4173 ; laisser tourner
 ```
 
-Pour vérifier, ouvre http://localhost:4173/film/3d/ dans un navigateur : le film se joue en boucle, calculé en direct.
-(`film/` est la page publique, qui joue la vidéo déjà rendue.)
+Pour vérifier, ouvre http://localhost:4173/film-3d.html dans un navigateur : le film se joue en boucle, calculé en direct.
+(`film.html` est la page publique, qui joue la vidéo déjà rendue.)
 Le script attend ce serveur sur le port **4173** exactement : ferme tout autre `preview` déjà lancé.
 
 ## 4. Rendre (terminal 2)
@@ -90,7 +90,7 @@ segments sont réutilisés.
 | Modification | À relancer |
 |---|---|
 | Texte, timing ou langue des titres (`CAPTION_TEXTS` dans `src/apps/film.ts`, en / fr / es) | `npm run build`, `titles … all`, `compose … all` (quelques minutes par langue), puis téléverser les six vidéos |
-| Style des titres ou du carton final (`film/3d/index.html`, `END_CARD_TEXTS` dans `film.ts`) | idem |
+| Style des titres ou du carton final (`pages/film-3d.html`, `END_CARD_TEXTS` dans `film.ts`) | idem |
 | Passage de l'extrait en boucle | `loop 30-40` (début-fin en secondes), sans rien d'autre |
 | Scène, caméra, temps, modèles 3D | `npm run build`, `rm -rf shots/film-master`, `master`, puis `compose` |
 | Qualité ou poids des fichiers finaux | `compose` seulement : ajuster `-crf` dans `compose()` de `tools/film.cjs` (AV1 : 35 ; MP4 : 20 ; plus haut = plus léger) |

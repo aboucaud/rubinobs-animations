@@ -8,9 +8,9 @@ import { ocs } from './util';
 const ITL_RAFTS = new Set(['R01', 'R02', 'R03', 'R10', 'R20', 'R41', 'R42', 'R43']);
 const CORNERS = new Set(['R00', 'R04', 'R40', 'R44']);
 export const RAFT_PITCH = 0.127;
-export const CCD_PITCH = 0.04225;
+const CCD_PITCH = 0.04225;
 
-export type CcdKind = 'e2v' | 'itl' | 'guider' | 'wfs';
+type CcdKind = 'e2v' | 'itl' | 'guider' | 'wfs';
 export interface CcdInfo {
   raft: string;
   ccd: string;
@@ -22,7 +22,7 @@ export interface CcdInfo {
   dz: number; // defocus offset (m)
 }
 
-export function focalPlaneLayout(): CcdInfo[] {
+function focalPlaneLayout(): CcdInfo[] {
   const out: CcdInfo[] = [];
   for (let row = 0; row < 5; row++)
     for (let col = 0; col < 5; col++) {

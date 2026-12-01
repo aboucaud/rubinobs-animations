@@ -11,7 +11,7 @@ npm run validate   # ray tracer vs batoid; must print "OK" (CI runs it)
 npm run smoke      # after build: every page in en/fr/es opens without error (CI runs it, ~2 min)
 ```
 
-To check a page visually: `npm run preview`, then `node tools/shot.cjs <page>/ <name> "<js>"` → `shots/<name>.png`
+To check a page visually: `npm run preview`, then `node tools/shot.cjs <page>.html <name> "<js>"` → `shots/<name>.png`
 (software WebGL: slow, but enough to compare before/after). Add `"" 4000 phone` or `"" 4000 phone-land` for a
 phone in portrait (390×844) or landscape (844×390). Where playwright's own Chromium cannot be downloaded,
 set `CHROME=/usr/bin/google-chrome` (and `NODE_PATH` to a global playwright install).
@@ -48,13 +48,16 @@ updates, labels and their tips, lil-gui names, `title` attributes — from `src/
 - A new or changed English text must be added to **both** files in the same commit (changing an English
   text orphans its old key: remove it). Check with `npm run dev` (console: `i18n: no fr text for …`) or
   `node tools/i18n.cjs fr` / `es`, which drives every page and lists what is missing.
-- Text drawn by CSS uses a variable set by `i18n.ts` (`--i18n-more`). `film/3d/` has `data-no-translate`
+- Text drawn by CSS uses a variable set by `i18n.ts` (`--i18n-more`). `film-3d.html` has `data-no-translate`
   (the film is rendered from it in English). Official names: see the naming rules; French and Spanish
   forms in the dictionaries.
 - French and Spanish texts are longer: take `phone` / `phone-land` shots with `?lang=fr` too.
 
 ## Code layout
 
+- `pages/` — one HTML file per page (`index.html`, `telescope.html`, `film-3d.html`…). Vite's root is `pages/`
+  and the built site is flat (`dist/telescope.html`), so page links are `./telescope.html`, assets `./thumbs/…`,
+  `./favicon.svg`, and scripts `../src/…`. A new page is one file in `pages/` plus its name in `vite.config.ts`.
 - `src/optics/` — sequential ray tracer (validated against batoid, do not change without `npm run validate`).
 - `src/scene/` — procedural models (telescope, LSSTCam, filter exchanger, focal plane, observatory),
   materials, textures, rays, band colours (`bands.ts`: the single source for band colours and texts).
@@ -70,7 +73,7 @@ updates, labels and their tips, lil-gui names, `title` attributes — from `src/
   Twitter tags with an absolute `og:image` from `public/thumbs/` (a new page needs them too, and its thumbnail).
   The four animation pages also have `#loading` (their thumbnail under a veil, removed by `createViewer` after
   the first frame) and `#hint` (first-visit help, until the first drag or scroll; `localStorage` key `hint-seen`).
-  `film/3d/` has neither: it is the page the film is rendered from.
+  `film-3d.html` has neither: it is the page the film is rendered from.
 - Presentation mode (`initPresentation`, called by `createViewer`): `?present`, the header's "Present" button
   (hidden on phones) or P. Panels ×1.4 (CSS `zoom`), larger labels, no settings menu; after 90 s without input
   the page tours its views every 15 s, in the order the page gives `setTour`
@@ -157,7 +160,7 @@ Every repository, document, data set and visual reference the animations are bui
 `REFERENCES.md` (moved out of the README in Nov 2026; the README only links to it). Add any new source
 there in the same commit that uses it.
 
-## Film (`film/3d/`, `src/apps/film.ts`, `tools/film.cjs`; video pages: `film/`, `src/media.ts`)
+## Film (`film-3d.html`, `src/apps/film.ts`, `tools/film.cjs`; video pages: `film.html`, `src/media.ts`)
 
 One scene (the telescope, with LSSTCam at its true place) driven by a single film time `t`:
 `render(t)` sets every mechanism, the camera path and the caption for that instant, so frames can be
@@ -166,17 +169,17 @@ The storyboard is the data at the top of `film.ts`: `CAPTIONS`, `PATH` (camera k
 camera model's frame `'cam'`, which follows it while it moves, or the telescope frame `'ota'`) and the
 time ramps in `render`. The camera lies horizontally while it is assembled and turns upright before
 the descent (an upright variant with side panels was tried and rejected). **The storyboard is agreed in
-`film/STORYBOARD.md` first, with the user; the code then follows it.** The light slows down inside the camera (`SLOW`, `lightHead`) so its arrival on the CCDs is seen in the
+`docs/film-storyboard.md` first, with the user; the code then follows it.** The light slows down inside the camera (`SLOW`, `lightHead`) so its arrival on the CCDs is seen in the
 close-up. The film reuses the scene builders, so model changes show up in it for free;
 it re-applies its part visibility after `cam.update()` (see the pitfall above).
 Final videos are built in two stages (`tools/film.cjs`): `master` renders the film once, without text
-(`film/3d/?notext`), in resumable 4 s segments; `titles` + `compose` then add the titles with ffmpeg, so
+(`film-3d.html?notext`), in resumable 4 s segments; `titles` + `compose` then add the titles with ffmpeg, so
 title or language changes cost minutes, not a new 3D render. Titles and closing card exist in English,
-French and Spanish (`CAPTION_TEXTS`, `END_CARD_TEXTS`; `film/3d/?lang=fr`), one video per language
+French and Spanish (`CAPTION_TEXTS`, `END_CARD_TEXTS`; `film-3d.html?lang=fr`), one video per language
 (`film.webm`, `film.fr.webm`, `film.es.webm`): `media.ts` offers the page's language first, then English. Only scene changes need a new `master`.
-Local rendering guide (dependencies, commands, what to rerun after which change): `film/RENDERING.md`;
+Local rendering guide (dependencies, commands, what to rerun after which change): `docs/film-rendering.md`;
 keep it in sync with `tools/film.cjs`.
-On the site, `film/` plays the rendered video and the landing page's banner a 10 s loop of it
+On the site, `film.html` plays the rendered video and the landing page's banner a 10 s loop of it
 (`mountVideo` in `src/media.ts`: AV1 then H.264, poster only with `prefers-reduced-motion`). The
 videos are **hosted outside the repository** (they would grow the git history at every render): only
 their addresses, all in `src/media.ts`, and the posters (`src/media/`) are in git. After a new

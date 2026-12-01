@@ -152,7 +152,7 @@ const PIVOT_H = 0.3;
  *     (the pivot is placed so the filter wraps around the front corner of the cryostat);
  *  C. it drops straight down into the online position in front of the shutter.
  */
-export function fesPose(s: number, zF: number) {
+function fesPose(s: number, zF: number) {
   const { R, zC } = FES;
   const h = PIVOT_H;
   const pz = zF + h; // pivot
@@ -171,7 +171,7 @@ export function fesPose(s: number, zF: number) {
 }
 
 /** Pin position (OCS y, z) for the leading (+1) or trailing (−1) pin. */
-export function pinPos(s: number, zF: number, which: 1 | -1) {
+function pinPos(s: number, zF: number, which: 1 | -1) {
   const p = fesPose(s, zF);
   const uy = -Math.sin(p.theta);
   const uz = -Math.cos(p.theta);

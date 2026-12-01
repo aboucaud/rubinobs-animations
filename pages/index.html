@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="540" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="Interactive, physically accurate animations of the NSF–DOE Vera C. Rubin Observatory, the Simonyi Survey Telescope and the LSST Camera." />
-  <link rel="stylesheet" href="/src/landing.css" />
+  <link rel="stylesheet" href="../src/landing.css" />
 </head>
 <body>
   <main>
@@ -24,12 +24,12 @@
       <h1>Follow the light</h1>
       <p class="lede">Interactive 3D animations of the Simonyi Survey Telescope and the LSST Camera. Every ray you see is computed live from the telescope's real optical design, from the night sky down to the 3.2-gigapixel camera.</p>
       <p class="actions">
-        <a class="button primary" href="./film/index.html">Watch the film (47 s)</a>
+        <a class="button primary" href="./film.html">Watch the film (47 s)</a>
         <a class="button" href="#explore">Explore in 3D ↓</a>
       </p>
     </header>
 
-    <a class="teaser" href="./film/index.html">
+    <a class="teaser" href="./film.html">
       <video id="teaser"></video>
       <span class="teaser-label">Watch the film (47 s) →</span>
     </a>
@@ -38,7 +38,7 @@
       <h2 class="section-title">Follow the light, step by step</h2>
       <p class="section-lede">From the telescope's mirrors down to the sensors, in the order the light travels.</p>
       <div class="grid">
-        <a class="card" href="./telescope/index.html">
+        <a class="card" href="./telescope.html">
           <div class="thumb" style="background-image:url('./thumbs/telescope.jpg')"></div>
           <div class="body">
             <span class="step">1</span>
@@ -46,7 +46,7 @@
             <p>Starlight bounces off three mirrors and crosses three lenses and a filter before landing on a single CCD. Send a wavefront, move the star across the 3.5° field and watch where its light ends up.</p>
           </div>
         </a>
-        <a class="card" href="./camera/index.html">
+        <a class="card" href="./camera.html">
           <div class="thumb" style="background-image:url('./thumbs/camera.jpg')"></div>
           <div class="body">
             <span class="step">2</span>
@@ -54,7 +54,7 @@
             <p>Take apart the largest astronomical camera ever built. Swap filters with the carousel and autochanger, open the shutter, and watch a 30-second exposure build up and read out.</p>
           </div>
         </a>
-        <a class="card" href="./filters/index.html">
+        <a class="card" href="./filters.html">
           <div class="thumb" style="background-image:url('./thumbs/filters.jpg')"></div>
           <div class="body">
             <span class="step">3</span>
@@ -66,13 +66,13 @@
     </section>
 
     <footer>
-      <p class="footline"><span>Not an official Rubin Observatory product.</span><a href="./about/index.html">About</a><a href="https://github.com/aboucaud/rubinobs-animations">Source on GitHub</a></p>
+      <p class="footline"><span>Not an official Rubin Observatory product.</span><a href="./about.html">About</a><a href="https://github.com/aboucaud/rubinobs-animations">Source on GitHub</a></p>
     </footer>
   </main>
   <canvas id="stars"></canvas>
   <script type="module">
-    import '/src/i18n.ts';
-    import { MEDIA, mountVideo } from '/src/media.ts';
+    import '../src/i18n.ts';
+    import { MEDIA, mountVideo } from '../src/media.ts';
     mountVideo(document.getElementById('teaser'), MEDIA.loop, true);
   </script>
   <script type="module">

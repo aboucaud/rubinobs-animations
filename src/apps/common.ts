@@ -16,7 +16,7 @@ import '../style.css';
  * `body.phone`, which every phone rule in style.css keys on, so CSS and JS always agree.
  */
 const PHONE = window.matchMedia('(max-width: 720px), (max-height: 500px)');
-export const isPhone = () => PHONE.matches;
+const isPhone = () => PHONE.matches;
 
 /**
  * Phone layout for any page (3D or 2D). On a phone the #info panel shows only its key line
@@ -182,7 +182,7 @@ function initPresentation() {
   }, 1000);
 }
 
-export interface ViewerOptions {
+interface ViewerOptions {
   fov: number;
   near: number;
   far: number;
@@ -275,7 +275,7 @@ function showHint(canvas: HTMLCanvasElement) {
 }
 
 // ---------------------------------------------------------------- labels
-export interface LabelItem {
+interface LabelItem {
   id?: string;
   title: string;
   text: string;

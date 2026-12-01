@@ -9,7 +9,7 @@
 // the console ("i18n: no fr text for …").
 //
 // Language: ?lang=xx (remembered), else the last choice, else the browser's language, else English.
-// A page whose <html> has `data-no-translate` stays in English (film/3d: the page the film is
+// A page whose <html> has `data-no-translate` stays in English (film-3d.html: the page the film is
 // rendered from).
 
 const LANGS = ['en', 'fr', 'es'] as const;

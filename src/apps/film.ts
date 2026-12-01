@@ -169,7 +169,7 @@ tel.ota.add(star);
 // ---------------------------------------------------------------- storyboard
 // Times in seconds of film. Scene 1: filter exchange (×10) · 2: the camera closes ·
 // 3: exploded view and back · 4: the camera descends into the telescope · 5: starlight.
-export const DURATION = 44;
+const DURATION = 44;
 const LIFT = 18; // the camera is shown 18 m above its place in the telescope (out of sight) until scene 4
 const FES_START = 0.8;
 const FES_SPEED = 10;
