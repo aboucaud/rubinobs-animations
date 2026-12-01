@@ -8,6 +8,7 @@ GitHub Pages from `main`). See README.md for pages, tools and commands.
 ```bash
 npm run build      # tsc type-check + vite build
 npm run validate   # ray tracer vs batoid; must print "OK" (CI runs it)
+npm run smoke      # after build: every page in en/fr/es opens without error (CI runs it, ~2 min)
 ```
 
 To check a page visually: `npm run preview`, then `node tools/shot.cjs <page>/ <name> "<js>"` → `shots/<name>.png`

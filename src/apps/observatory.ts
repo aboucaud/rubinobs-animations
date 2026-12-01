@@ -318,7 +318,7 @@ const LABELS: L[] = [
   ...obs.dome.labels.map((l) => ({ ...l, parent: obs.dome.group })),
   { title: 'Service & operations building', text: 'About 3,000 m²: control room, mirror coating chamber, clean room for the camera, and a 72.5-tonne platform lift that carries mirrors and the camera up to the telescope floor, five levels up.', pos: new THREE.Vector3(42, 8, 0), parent: obs.root },
   { title: 'Auxiliary Telescope', text: 'A 1.2 m telescope on its own hill. It takes spectra of bright stars all night to measure how much the atmosphere dims each colour.', pos: new THREE.Vector3(68.7, 4, -115.8), parent: obs.root },
-  { title: 'Simonyi Survey Telescope', text: '8.4 m primary mirror, 350 t moving mass. It slews 3.5° and settles in about 5 s, then takes a 30 s exposure, around 1,000 times a night.', pos: new THREE.Vector3(0, 10, 0), parent: tel.ota },
+  { title: 'Simonyi Survey Telescope', text: '8.4 m primary mirror, 350 t moving mass. It slews 3.5° and settles in about 5 s, then takes a 30 s exposure: a new image about every 40 s, close to 1,000 on a long winter night.', pos: new THREE.Vector3(0, 10, 0), parent: tel.ota },
 ];
 const updateLabels = createLabels(LABELS, camera, controls, {
   defaultParent: obs.root,
@@ -350,7 +350,7 @@ function updateHud() {
         ? 'Opening the dome'
         : 'Dome closed';
   info.innerHTML = `
-    <div class="band" style="--c:#7fd6d8">${tod}<span>Cerro Pachón, Chile (2,650 m)</span></div>
+    <div class="band" style="--c:#7fd6d8">${tod}<span>Cerro Pachón, Chile (2,647 m)</span></div>
     <div class="key">${phase}</div>
     <div>Telescope az <b>${(((state.telAz % 360) + 360) % 360).toFixed(1)}°</b> el <b>${state.telEl.toFixed(1)}°</b> / Dome az <b>${(((state.domeAz % 360) + 360) % 360).toFixed(1)}°</b></div>
     ${state.observing ? `<div>Visits tonight: <b>${state.visits}</b>, local time <b>${fmtClock(state.realClock)}</b> <span class="k">(×${TIME_SCALE} speed)</span></div>` : ''}

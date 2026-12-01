@@ -26,6 +26,10 @@ jobs:
       - run: npm ci
       - run: npm run validate
       - run: npm run build
+      # smoke test: every page, in the three languages, opens without errors (software WebGL). Playwright
+      # is not a dependency of the site: installed here only, pinned
+      - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: npm run smoke
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
