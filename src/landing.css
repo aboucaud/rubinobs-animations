@@ -32,8 +32,6 @@ a.card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.22);
 .step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 700;
   color: var(--accent-text); border: 1px solid var(--accent-text); }
 .body p { margin: 0; color: #b7c1d2; font-size: 15px; }
-.next { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
-.next b { color: var(--text); }
 footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 footer a { color: var(--accent-text); }
 /* landing footer: one line, items set apart by space only */

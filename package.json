@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc -p . && vite build",
     "preview": "vite preview",
-    "validate": "tsx tools/validate.ts"
+    "validate": "tsx tools/validate.ts",
+    "smoke": "node tools/smoke.cjs"
   },
   "keywords": [],
   "author": "",
