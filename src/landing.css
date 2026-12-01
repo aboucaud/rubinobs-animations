@@ -34,8 +34,16 @@ a.card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.22);
 .body p { margin: 0; color: #b7c1d2; font-size: 15px; }
 footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 footer a { color: var(--accent-text); }
-/* landing footer: one line, items set apart by space only */
-.footline { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+/* credits at the foot of the landing, film and about pages: who made it, links, disclaimer; centred */
+.credits { display: grid; justify-items: center; gap: 8px; text-align: center;
+  padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
+.credits p { margin: 0; }
+.credits .made { font-size: 15px; color: var(--text); }
+.credits .links { display: flex; align-items: center; }
+.credits .links a { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; }
+.credits .links a + a { border-left: 1px solid rgba(255,255,255,.2); }
+.credits .icon { width: 16px; height: 16px; }
+.credits .disclaimer { font-size: 12px; }
 
 /* home-page loop of the film (storyboard D7/D8): muted, looping, poster only with reduced motion */
 .teaser { position: relative; display: block; margin: 0 0 28px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9;

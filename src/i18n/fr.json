@@ -87,7 +87,6 @@
  "Take apart the largest astronomical camera ever built. Swap filters with the carousel and autochanger, open the shutter, and watch a 30-second exposure build up and read out.": "Démontez la plus grande caméra astronomique jamais construite. Changez de filtre avec le carrousel et l'autochangeur, ouvrez l'obturateur, et regardez une pose de 30 secondes se former puis être lue.",
  "The filter exchange system": "Le système d'échange des filtres",
  "Five 75 cm filters, a carousel and an autochanger squeezed inside the camera. Watch a complete filter change step by step, with the real timings of the system built by IN2P3/CNRS.": "Cinq filtres de 75 cm, un carrousel et un autochangeur logés dans la caméra. Suivez un changement de filtre complet, étape par étape, avec les durées réelles du système construit par l'IN2P3/CNRS.",
- "Source on GitHub": "Code source sur GitHub",
  "· code": "· code",
  "· images, film and texts": "· images, film et textes",
  "Rubin Observatory — from the filter to the stars (film)": "Observatoire Rubin — du filtre aux étoiles (film)",
@@ -96,7 +95,7 @@
  "The LSST Camera's filter changer swaps a filter, the camera is built around it and installed on the Simonyi Survey Telescope, then the light of a star bounces off three mirrors and crosses three lenses and a filter, down to the 3.2-gigapixel focal plane.": "Le changeur de filtres de la caméra LSST remplace un filtre, la caméra se construit autour de lui et s'installe sur le télescope de relevé Simonyi, puis la lumière d'une étoile se réfléchit sur trois miroirs et traverse trois lentilles et un filtre jusqu'au plan focal de 3,2 gigapixels.",
  "Watch it computed live in 3D": "Le voir calculé en direct en 3D",
  "(the same scene rendered in your browser: needs a good graphics card)": "(la même scène rendue dans votre navigateur : il faut une bonne carte graphique)",
- "Rendered from the same models and ray tracer as the interactive pages. Filter exchange shown 10× faster than reality; light slowed down to be seen. Not an official Rubin Observatory product.": "Rendu avec les mêmes modèles et le même lancer de rayons que les pages interactives. Échange de filtre montré 10× plus vite qu'en réalité ; lumière ralentie pour être visible. Ce n'est pas un produit officiel de l'Observatoire Rubin.",
+ "Rendered from the same models and ray tracer as the interactive pages. Filter exchange shown 10× faster than reality; light slowed down to be seen.": "Rendu avec les mêmes modèles et le même lancer de rayons que les pages interactives. Échange de filtre montré 10× plus vite qu'en réalité ; lumière ralentie pour être visible.",
  "Rubin Observatory — Simonyi Telescope light path": "Observatoire Rubin — trajet de la lumière dans le télescope Simonyi",
  "Simonyi Survey Telescope": "Télescope de relevé Simonyi",
  "NSF–DOE Vera C. Rubin Observatory – real optical prescription, live ray trace": "Observatoire Vera C. Rubin NSF–DOE – vraie prescription optique, rayons calculés en direct",
@@ -293,5 +292,9 @@
  "(r = {0} mm)": "(r = {0} mm)",
  "LSST Camera, built by IN2P3/CNRS – real sequence and timings": "Caméra LSST, construite par l'IN2P3/CNRS – séquence et durées réelles",
  "Cerro Pachón, Chile (2,647 m)": "Cerro Pachón, Chili (2 647 m)",
- "(paused)": "(en pause)"
+ "(paused)": "(en pause)",
+ "Made by": "Réalisé par",
+ "using": "avec",
+ "and": "et",
+ "Source": "Code source"
 }
