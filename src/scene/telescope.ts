@@ -76,7 +76,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
   L('M3', 'M3 — tertiary mirror', 'Inner 5 m of the same glass, 23.4 cm lower and more steeply curved (R = 8.34 m). Third reflection, sends light up into the camera.', ocs(1.4, 1.0, S.M3.zAt(1.7, 0)));
 
   // M1 clear-aperture baffle
-  ota.add(annulusMesh(4.185, 4.675, 0.4394, MAT.black, 0.02));
+  ota.add(annulusMesh(4.185, 4.675, 0.4394, MAT.blackCut, 0.02));
 
   // ------------------------------------------------------------------ Mirror cell (APPROX envelope)
   const cell = new THREE.Group();
@@ -159,7 +159,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
     // ---------------------------------------------------------------- elevation rings + lower cross-box (photos)
     // Two half-rings centred on the elevation axis carry the drive track. They stop at the elevation
     // axis: there are no arches above it. Each is a rim joined by radial spokes to a hub on the axis,
-    // which turns in the yoke's bearing (mount.ts). A teal box with oval lightening holes closes the
+    // which turns in the yoke's bearing (mount.ts). A teal box with lightening holes closes the
     // bottom under the dark-grey mirror cell.
     const zAx = ELEV_AXIS_ABOVE_M1;
     // just wide enough for the lower box: a larger ring only made the whole mount (and the height
@@ -174,9 +174,13 @@ export function buildTelescope(rubin: Rubin): Telescope {
       ota.add(side);
     }
     // frame around the cell: four teal posts from the centre section down to the lower box (front
-    // photo), outside the cell (|x|, |y| ≤ 4.5 m)
+    // photo), beside the cell (|x| ≤ 4.5 m) and inside both footprints: the lower box (|y| ≤ 3.2 m)
+    // and the centre section's chamfered octagon (x + y ≤ 7.85 m). They sink 2 cm into both (same
+    // material, so no visible seam and no coplanar faces).
+    const postBot = cellBot - 0.07;
+    const postTop = z0 + 0.02;
     for (const sx of [-1, 1])
-      for (const sy of [-1, 1]) ota.add(box(sx * 5.05, sy * 3.7, (cellBot - 0.04 + z0 - 0.01) / 2, 0.8, 0.8, z0 - 0.01 - (cellBot - 0.04), MAT.paintCut));
+      for (const sy of [-1, 1]) ota.add(box(sx * 5.05, sy * 2.0, (postBot + postTop) / 2, 0.8, 0.8, postTop - postBot, MAT.paintCut));
     const a0 = Math.PI;
     const a1 = 2 * Math.PI;
     for (const sg of [-1, 1]) {
@@ -194,7 +198,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
       track.rotation.z = Math.PI / 2;
       track.position.set(sg * 6.1, zAx, 0);
       ota.add(track);
-      // round lightening holes, drawn as dark discs on both faces
+      // round lightening holes, drawn as dark discs on the outer face
       for (let deg = 190; deg <= 350; deg += 20) {
         const a = (deg * Math.PI) / 180;
         const hole = new THREE.Mesh(new THREE.CircleGeometry(0.18, 24), MAT.holeDark);
@@ -250,14 +254,6 @@ export function buildTelescope(rubin: Rubin): Telescope {
     }
   }
 
-  // the top of the tube is cut by the cutaway too, like the centre section (bare metal has no cut
-  // variant in MAT: one is made here, sharing the live cut plane)
-  const BARE_CUT = MAT.bare.clone();
-  BARE_CUT.clippingPlanes = MAT.paintCut.clippingPlanes;
-  BARE_CUT.side = THREE.DoubleSide;
-  const SPIDER_CUT = MAT.spiderGrey.clone();
-  SPIDER_CUT.clippingPlanes = MAT.paintCut.clippingPlanes;
-  SPIDER_CUT.side = THREE.DoubleSide;
   // ------------------------------------------------------------------ Top-end assembly piers (APPROX)
   const piers = new THREE.Group();
   const zP0 = 2.878;
@@ -297,7 +293,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
   const up = BF.find((b) => b.name === 'UpperTopEnd')!;
   const lo = BF.find((b) => b.name === 'LowerTopEnd')!;
   // flanges = the two batoid baffles; the ring itself is unpainted metal (photos)
-  ter.add(annulusMesh(up.inner, up.outer, up.z, BARE_CUT, 0.04)); // sky-facing flange: bare metal
+  ter.add(annulusMesh(up.inner, up.outer, up.z, MAT.bare, 0.04)); // sky-facing flange: bare metal
   ter.add(annulusMesh(lo.inner, lo.outer, lo.z, MAT.blackCut, 0.04)); // lower flange: black baffle
   // box-section webs perforated with a row of large round lightening holes (side drawing), one
   // between each pair of diaphragms
@@ -305,7 +301,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
   const zMid = (up.z + lo.z) / 2;
   const HOLES = 32;
   for (const rw of [4.47, 4.88]) {
-    const m = (rw > 4.6 ? MAT.paintCut : BARE_CUT).clone();
+    const m = (rw > 4.6 ? MAT.paintCut : MAT.bare).clone();
     m.clippingPlanes = MAT.paintCut.clippingPlanes; // clone() copies the planes: share the live one
     m.alphaMap = perforatedAlpha(HOLES, 0.78, (2 * Math.PI * rw) / webH);
     m.alphaTest = 0.5;
@@ -331,7 +327,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
   spider.add(tube(1.05, 1.1, 6.95, zCap, MAT.paintCut, 64));
   spider.add(annulusMesh(0, 1.1, zCap, MAT.paintCut, 0.05, 64));
   for (const r of SPIDER.rects.slice(0, 4)) {
-    const m = box(0, 0, SPIDER.z, r.w, r.h, 0.06, SPIDER_CUT);
+    const m = box(0, 0, SPIDER.z, r.w, r.h, 0.06, MAT.spiderGrey);
     m.rotation.y = r.th; // OCS rotation about z == rotation about Y (sign flip of y absorbed)
     spider.add(m);
   }
@@ -347,7 +343,7 @@ export function buildTelescope(rubin: Rubin): Telescope {
     for (const sg of [-1, 1]) {
       const a = ocs(fx + sg * s0 * ux, fy + sg * s0 * uy, SPIDER.z - 0.22);
       const b = ocs(fx + sg * s1 * ux, fy + sg * s1 * uy, SPIDER.z - 0.22);
-      spider.add(beam(a, b, 0.05, 0.44, SPIDER_CUT));
+      spider.add(beam(a, b, 0.05, 0.44, MAT.spiderGrey));
     }
   }
   ota.add(spider);
@@ -365,18 +361,18 @@ export function buildTelescope(rubin: Rubin): Telescope {
   back.push([rM2, S.M2.zAt(rM2, 0)]);
   m2glass.add(lathe(back, 160, MAT.ule));
   // cell (APPROX)
-  m2.add(tube(0.95, 1.8, S.M2.zAt(rM2, 0) + 0.12, 6.75, MAT.steelSolid, 96));
+  m2.add(tube(0.95, 1.8, S.M2.zAt(rM2, 0) + 0.12, 6.75, MAT.steel, 96));
   // M2 hexapod struts to the spindle
   for (let k = 0; k < 6; k++) {
     const a0 = (k * Math.PI) / 3 + (k % 2 ? 0.25 : -0.25);
     const a1 = (k * Math.PI) / 3 + (k % 2 ? -0.35 : 0.35) + Math.PI / 6;
-    m2.add(cylinderBetween(ocs(1.35 * Math.cos(a0), 1.35 * Math.sin(a0), 6.75), ocs(1.05 * Math.cos(a1), 1.05 * Math.sin(a1), 6.98), 0.035, MAT.steelSolid));
+    m2.add(cylinderBetween(ocs(1.35 * Math.cos(a0), 1.35 * Math.sin(a0), 6.75), ocs(1.05 * Math.cos(a1), 1.05 * Math.sin(a1), 6.98), 0.035, MAT.steel));
   }
   // M2 vane baffle: conical skirt + 21 ring vanes (edges from batoid)
   const vanes = BF.filter((b) => b.name.startsWith('M2Baffle')).sort((a, b) => b.z - a.z);
   const skirt: [number, number][] = vanes.map((v) => [v.inner + 0.14, v.z] as [number, number]);
-  m2.add(lathe([...skirt, ...skirt.slice().reverse().map(([r, z]) => [r + 0.01, z] as [number, number])], 128, MAT.black));
-  for (const v of vanes) m2.add(annulusMesh(v.inner, v.inner + 0.14, v.z, MAT.black, 0.004, 128));
+  m2.add(lathe([...skirt, ...skirt.slice().reverse().map(([r, z]) => [r + 0.01, z] as [number, number])], 128, MAT.blackCut));
+  for (const v of vanes) m2.add(annulusMesh(v.inner, v.inner + 0.14, v.z, MAT.blackCut, 0.004, 128));
   ota.add(m2, m2glass);
   L('M2', 'M2 — secondary mirror', '3.42 m convex mirror (Corning ULE glass, 10 cm thick, 1.8 m central hole). Second reflection, sends light back down to M3.', ocs(-1.3, 0, S.M2.zAt(1.3, 0)));
   L('m2baffle', 'M2 baffle', '21 black anodised vanes around M2 stop stray light that would otherwise reach the camera directly.', ocs(-2.2, -0.8, 5.7));

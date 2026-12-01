@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { PALETTE } from './textures';
 import { mergeStatic } from './optimize';
+import { AXIS_HEIGHT } from './mount';
 
 export const SITE = {
   drumR: 15, // 30 m lower enclosure
@@ -669,7 +670,7 @@ function buildDome(): Dome {
       if (key === lwsKey) return;
       lwsKey = key;
       const e = (el * Math.PI) / 180;
-      const axisY = SITE.azFloor + 7 - SITE.drumH - SITE.baseH; // elevation axis height in box coordinates
+      const axisY = SITE.azFloor + AXIS_HEIGHT - SITE.drumH - SITE.baseH; // elevation axis height in box coordinates
       // beam bottom edge: 5 m below the optical axis, measured perpendicular to it
       const oz = -Math.sin(e) * -5;
       const oy = axisY + Math.cos(e) * -5;

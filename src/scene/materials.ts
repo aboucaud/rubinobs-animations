@@ -54,20 +54,18 @@ export const MAT = {
     side: THREE.DoubleSide,
     clippingPlanes: cut,
   }),
-  // Painted TMA steel
-  // Rubin teal: TMA, piers, centre section, cell, camera rotator (all steel is this colour on site)
-  paint: std({ color: PALETTE.rubinTeal, metalness: 0.25, roughness: 0.5, bumpMap: bump, bumpScale: 0.6 }),
+  // Rubin teal, painted steel: TMA, piers, centre section, cell, camera rotator (all steel is this
+  // colour on site). Cut by the cutaway, like the whole telescope tube.
   paintCut: std({ color: PALETTE.rubinTeal, metalness: 0.25, roughness: 0.5, bumpMap: bump, bumpScale: 0.6 }, true),
   // unpainted top-end ring
-  bare: std({ color: PALETTE.bareMetal, metalness: 0.6, roughness: 0.55, roughnessMap: brushedRoughness() }),
+  bare: std({ color: PALETTE.bareMetal, metalness: 0.6, roughness: 0.55, roughnessMap: brushedRoughness() }, true),
   // spider vanes: non-reflective dark grey
-  spiderGrey: std({ color: PALETTE.spiderGrey, metalness: 0.1, roughness: 0.92 }),
+  spiderGrey: std({ color: PALETTE.spiderGrey, metalness: 0.1, roughness: 0.92 }, true),
   cellGrey: std({ color: 0x3b3d40, metalness: 0.35, roughness: 0.6 }, true),
   holeDark: new THREE.MeshBasicMaterial({ color: 0x1c2326, side: THREE.DoubleSide, clippingPlanes: cut }),
   cameraBlack: std({ color: PALETTE.cameraBlack, metalness: 0.45, roughness: 0.48 }, true),
   cartYellow: std({ color: PALETTE.cartYellow, metalness: 0.2, roughness: 0.5 }),
   // Black anodised baffles
-  black: std({ color: PALETTE.baffleBlack, metalness: 0.3, roughness: 0.7, side: THREE.DoubleSide }),
   blackCut: std({ color: 0x0d0e10, metalness: 0.3, roughness: 0.7 }, true),
   // Camera aluminium skin
   alu: std({ color: 0xc9ccd0, metalness: 0.6, roughness: 0.42 }, true),

@@ -11,7 +11,7 @@ import { buildAzimuth, AXIS_HEIGHT } from '../scene/mount';
 import { cutPlane, MAT } from '../scene/materials';
 import { RayBuilder, RayBundle } from '../scene/rays';
 import { ocs, ocsv } from '../scene/util';
-import { buildHuman } from '../scene/human';
+import { scalePeople } from '../scene/human';
 import { FESStep } from '../scene/fes';
 import { createViewer, easeInOutCubic as ease, faceCutPlane, dotTexture } from './common';
 
@@ -98,7 +98,7 @@ elGroup.add(tel.ota);
 azGroup.add(elGroup);
 scene.add(azGroup);
 const azimuth = buildAzimuth();
-const people = [buildHuman(new THREE.Vector3(3.3, 0, 5.4), new THREE.Vector3(0, 0, 0), 1.78), buildHuman(new THREE.Vector3(2.4, 0, 5.9), new THREE.Vector3(3.3, 0, 5.4), 1.65)];
+const people = scalePeople();
 azGroup.add(azimuth, ...people);
 const pier = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 15.65, 96, 1, true), MAT.concrete);
 pier.position.y = -0.6 - 15.65 / 2;
