@@ -238,9 +238,9 @@ de la page télescope), puis plan quasi fixe jusqu'à la fin.
   2. It sits inside the largest digital camera ever built for astronomy
      · Il se trouve dans la plus grande caméra numérique jamais construite pour l’astronomie
      · Está dentro de la cámara digital más grande jamás construida para la astronomía
-  3. The LSST Camera is installed on the Simonyi Survey Telescope, with its 8.4 m main mirror
+  3. The LSST Camera is installed on the Simonyi Survey Telescope, whose main mirror is 8.4 m across
      · La caméra LSST est installée sur le télescope de relevé Simonyi, dont le miroir principal mesure 8,4 m
-     · La Cámara LSST se instala en el Telescopio de Investigación Simonyi, con su espejo primario de 8,4 m
+     · La Cámara LSST se instala en el Telescopio de Investigación Simonyi, cuyo espejo primario mide 8,4 m
   4. Let’s follow light coming from a star, bouncing off the three mirrors
      · Suivons la lumière d’une étoile, qui rebondit sur les trois miroirs
      · Sigamos la luz de una estrella, que se refleja en los tres espejos

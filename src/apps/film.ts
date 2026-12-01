@@ -189,9 +189,9 @@ const CAPTION_TEXTS: [number, number, Texts][] = [
     es: 'Está dentro de la cámara digital más grande jamás construida para la astronomía',
   }],
   [20, 28, {
-    en: 'The LSST Camera is installed on the Simonyi Survey Telescope, with its 8.4 m main mirror',
+    en: 'The LSST Camera is installed on the Simonyi Survey Telescope, whose main mirror is 8.4 m across',
     fr: 'La caméra LSST est installée sur le télescope de relevé Simonyi, dont le miroir principal mesure 8,4 m',
-    es: 'La Cámara LSST se instala en el Telescopio de Investigación Simonyi, con su espejo primario de 8,4 m',
+    es: 'La Cámara LSST se instala en el Telescopio de Investigación Simonyi, cuyo espejo primario mide 8,4 m',
   }],
   [28, 34.5, {
     en: 'Let’s follow light coming from a star, bouncing off the three mirrors',
