@@ -84,7 +84,7 @@ const louverMap = tex(
 );
 
 const clip = [domeCut];
-export const OBS_MAT = {
+const OBS_MAT = {
   cladding: new THREE.MeshStandardMaterial({ color: 0xffffff, map: claddingMap, bumpMap: corrBump, bumpScale: 0.6, metalness: 0.4, roughness: 0.5, clippingPlanes: clip, side: THREE.DoubleSide }),
   louvers: new THREE.MeshStandardMaterial({ color: 0xffffff, map: louverMap, metalness: 0.2, roughness: 0.85, clippingPlanes: clip, side: THREE.DoubleSide }),
   whiteNoClip: new THREE.MeshStandardMaterial({ color: PALETTE.buildingWhite, metalness: 0.05, roughness: 0.7, side: THREE.DoubleSide }),
@@ -170,9 +170,9 @@ function fbm(x: number, y: number, oct = 6) {
 // Layout from a satellite view (north up, ~0.12 m/px), rotated so the service building runs along +x:
 // AuxTel ~135 m away on its hill, roads loop around the west and south of the building, climb to
 // AuxTel and continue down the mountain to the south-east.
-export const AUXTEL_POS = new THREE.Vector2(68.7, -115.8);
+const AUXTEL_POS = new THREE.Vector2(68.7, -115.8);
 const AUXTEL_TOP = -6;
-export const ROADS: [number, number][][] = [
+const ROADS: [number, number][][] = [
   [[-8.4, 32.1], [-0.5, 48.3], [10.1, 64.5], [19.7, 77.5], [34.1, 80.8], [45.0, 70.2], [58.2, 33.8], [63.9, -3.7], [64.2, -37.2], [70.8, -54.1], [85.4, -66.8], [110.8, -87.5], [129.8, -111.5], [161.7, -128.9], [181.1, -140.5], [230, -175], [300, -205]],
   [[64.2, -37.2], [53.6, -46.7], [48.8, -58.6], [53.8, -76.2], [65.7, -83.6], [82.4, -87.2], [94.9, -102.4], [94.5, -118.8], [84.6, -125.9], [72.0, -122.2], [67.6, -116.4]],
   [[34.6, -25.4], [42.8, -41.5], [47.2, -55.4]],
@@ -201,7 +201,7 @@ function baseTerrain(x: number, z: number) {
 }
 
 /** Densified, smoothed road centre-lines with their heights. */
-export const ROAD_PATHS: { x: number; z: number; h: number }[][] = ROADS.map((poly) => {
+const ROAD_PATHS: { x: number; z: number; h: number }[][] = ROADS.map((poly) => {
   const pts: { x: number; z: number; h: number }[] = [];
   for (let i = 0; i < poly.length - 1; i++) {
     const [x0, z0] = poly[i];

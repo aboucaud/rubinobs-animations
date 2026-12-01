@@ -11,7 +11,7 @@ import { LANG } from './i18n';
 
 const VIDEO_BASE = 'https://me.lsst.eu/aboucaud/videos/';
 
-export interface Video {
+interface Video {
   /** AV1 in WebM: small, played by current browsers */
   webm: string;
   /** H.264 in MP4: fallback for browsers without AV1 */
