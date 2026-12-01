@@ -87,7 +87,6 @@
  "Take apart the largest astronomical camera ever built. Swap filters with the carousel and autochanger, open the shutter, and watch a 30-second exposure build up and read out.": "Desarma la cámara astronómica más grande jamás construida. Cambia de filtro con el carrusel y el cambiador automático, abre el obturador y mira cómo se forma y se lee una exposición de 30 segundos.",
  "The filter exchange system": "El sistema de intercambio de filtros",
  "Five 75 cm filters, a carousel and an autochanger squeezed inside the camera. Watch a complete filter change step by step, with the real timings of the system built by IN2P3/CNRS.": "Cinco filtros de 75 cm, un carrusel y un cambiador automático encajados dentro de la cámara. Sigue un cambio de filtro completo paso a paso, con los tiempos reales del sistema construido por el IN2P3/CNRS.",
- "Source on GitHub": "Código fuente en GitHub",
  "· code": "· código",
  "· images, film and texts": "· imágenes, película y textos",
  "Rubin Observatory — from the filter to the stars (film)": "Observatorio Rubin — del filtro a las estrellas (película)",
@@ -293,5 +292,9 @@
  "(r = {0} mm)": "(r = {0} mm)",
  "LSST Camera, built by IN2P3/CNRS – real sequence and timings": "Cámara LSST, construida por el IN2P3/CNRS – secuencia y tiempos reales",
  "Cerro Pachón, Chile (2,647 m)": "Cerro Pachón, Chile (2.647 m)",
- "(paused)": "(en pausa)"
+ "(paused)": "(en pausa)",
+ "Made by": "Hecho por",
+ "using": "con",
+ "and": "y",
+ "Source": "Código fuente"
 }
