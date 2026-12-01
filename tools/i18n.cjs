@@ -10,11 +10,11 @@ const clickAll = `(async()=>{ for (const b of document.querySelectorAll('#labels
 const clickBtns = (sel) => `(async()=>{ for (const b of document.querySelectorAll('${sel}')) { b.click(); await new Promise(r=>setTimeout(r,250)); } })()`;
 const PAGES = [
   ['', []],
-  ['film/', []],
-  ['telescope/', [clickAll, clickBtns('#bar button'), clickBtns('.lil-gui button'), "__rubin.state.fieldAngle=1.6"]],
-  ['observatory/', [clickAll, "document.getElementById('bOpen').click()", "__rubin.advance(6)", "document.getElementById('bObs').click()", "__rubin.advance(3)", "__rubin.advance(10)", "__rubin.advance(30)", clickBtns('.lil-gui button'), "document.querySelector('[data-t=\"0.15\"]').click()"]],
-  ['camera/', [clickAll, clickBtns('.lil-gui button'), "document.querySelector('#bar .primary').click()", ...Array(12).fill("__rubin.advance(1.2)"), "document.querySelector('[data-band=g]').click()", ...Array(40).fill("__rubin.advance(1)"), "document.getElementById('bNone').click()", ...Array(30).fill("__rubin.advance(1)")]],
-  ['filters/', [clickAll, clickBtns('.lil-gui button'), "document.querySelector('[data-band=g]').click()", ...Array(60).fill("__rubin.advance(0.5)"), "document.getElementById('bNone').click()", ...Array(40).fill("__rubin.advance(0.5)"), "document.querySelector('[data-band=i]').click()", ...Array(60).fill("__rubin.advance(0.5)"), "document.getElementById('bSwap').click()", "__rubin.advance(3)"]],
+  ['film.html', []],
+  ['telescope.html', [clickAll, clickBtns('#bar button'), clickBtns('.lil-gui button'), "__rubin.state.fieldAngle=1.6"]],
+  ['observatory.html', [clickAll, "document.getElementById('bOpen').click()", "__rubin.advance(6)", "document.getElementById('bObs').click()", "__rubin.advance(3)", "__rubin.advance(10)", "__rubin.advance(30)", clickBtns('.lil-gui button'), "document.querySelector('[data-t=\"0.15\"]').click()"]],
+  ['camera.html', [clickAll, clickBtns('.lil-gui button'), "document.querySelector('#bar .primary').click()", ...Array(12).fill("__rubin.advance(1.2)"), "document.querySelector('[data-band=g]').click()", ...Array(40).fill("__rubin.advance(1)"), "document.getElementById('bNone').click()", ...Array(30).fill("__rubin.advance(1)")]],
+  ['filters.html', [clickAll, clickBtns('.lil-gui button'), "document.querySelector('[data-band=g]').click()", ...Array(60).fill("__rubin.advance(0.5)"), "document.getElementById('bNone').click()", ...Array(40).fill("__rubin.advance(0.5)"), "document.querySelector('[data-band=i]').click()", ...Array(60).fill("__rubin.advance(0.5)"), "document.getElementById('bSwap').click()", "__rubin.advance(3)"]],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

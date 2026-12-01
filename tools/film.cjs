@@ -1,4 +1,4 @@
-// Render the film page (film/) and build the videos. Needs `npm run build && npm run preview`
+// Render the film page (film.html) and build the videos. Needs `npm run build && npm run preview`
 // running (port 4173) and ffmpeg on the PATH. Frames are rendered deterministically (film time,
 // not wall clock), so a slow software GPU only makes rendering slower, never the video jerkier.
 //
@@ -16,13 +16,13 @@
 //   node tools/film.cjs loop [from-to] [out base]               short text-free loop for the home page
 //        → shots/film-loop.webm / .mp4 / .jpg (default 31.5-42 s, 1280×720)
 // A title change only needs `titles` + `compose` (minutes), never a new `master` (hours).
-// Step-by-step guide, dependencies included: film/RENDERING.md
+// Step-by-step guide, dependencies included: docs/film-rendering.md
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const URL = 'http://localhost:4173/film/3d/';
+const URL = 'http://localhost:4173/film-3d.html';
 // Software WebGL (SwiftShader) by default: identical everywhere, slow. FILM_GL=gpu tries the
 // machine's GPU instead (much faster where headless Chromium can use it). CHROME=/path/to/chrome
 // uses that browser instead of Playwright's own Chromium.

@@ -254,7 +254,7 @@ de la page télescope), puis plan quasi fixe jusqu'à la fin.
 - **D7 — Extrait court** : réglée. 31,5 → 42 s (de M2/M3 jusqu'aux CCD, 10,5 s), sans titre, léger
   fondu au noir (0,3 s) au début et à la fin, 1280×720 (`node tools/film.cjs loop`).
 - **D8 — Diffusion sur le site** : réglée, option (c). Un extrait court en boucle (voir D7) en tête
-  de la page d'accueil, plus une carte vers la page `film/`. Celle-ci joue le film complet en vidéo
+  de la page d'accueil, plus une carte vers la page `film.html`. Celle-ci joue le film complet en vidéo
   (WebM AV1, MP4 en secours, image d'attente), avec un lien vers la version 3D en direct. Les
   vidéos sont hébergées hors du dépôt (pour ne pas alourdir l'historique git) ; la page n'en
   connaît que les adresses, réunies en un seul endroit. Les images d'attente (~100 Ko) restent
