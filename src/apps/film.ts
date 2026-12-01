@@ -190,7 +190,7 @@ const CAPTION_TEXTS: [number, number, Texts][] = [
   }],
   [20, 28, {
     en: 'The LSST Camera is installed on the Simonyi Survey Telescope, with its 8.4 m main mirror',
-    fr: 'La caméra LSST est installée sur le télescope de relevé Simonyi et son miroir principal de 8,4 m',
+    fr: 'La caméra LSST est installée sur le télescope de relevé Simonyi, dont le miroir principal mesure 8,4 m',
     es: 'La Cámara LSST se instala en el Telescopio de Investigación Simonyi, con su espejo primario de 8,4 m',
   }],
   [28, 34.5, {
