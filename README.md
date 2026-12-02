@@ -81,3 +81,12 @@ input the page tours its preset views, in an order that leads smoothly from one 
 ## References
 
 Every repository, document, data set and visual reference the animations are built from is listed in [REFERENCES.md](REFERENCES.md).
+
+## Licence
+
+Copyright (c) 2026, Centre National de la Recherche Scientifique (CNRS).
+
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **Content** (the film and its loop, posters, thumbnails, site icon, screenshots and page texts): CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md), with a suggested credit line).
+
+Names and third-party data keep their own terms, listed in [LICENSE-CONTENT.md](LICENSE-CONTENT.md). This is not an official Rubin Observatory product.

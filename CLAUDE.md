@@ -20,7 +20,8 @@ set `CHROME=/usr/bin/google-chrome` (and `NODE_PATH` to a global playwright inst
 
 Every page must stay usable on a phone in portrait and landscape: no panel may cover another one
 (header, settings menu, info panel, inset, steps, bottom bar), and the animation keeps the middle of the screen.
-- `initPhoneLayout()` (`common.ts`, called by `createViewer`; a 2D page calls it itself) is the single
+- `initPhoneLayout()` (`src/phone.ts`, called by `createViewer`; a 2D page, and the landing, film and About
+  pages, call it themselves, so they do not load three.js) is the single
   source of truth: it sets `body.phone` for narrow *or* short screens (`max-width: 720px, max-height: 500px`).
   Phone CSS keys on `body.phone`, never on its own `@media` width query; JS uses `isPhone()`.
 - Settings menus come from `createGui()` (titled "Settings" on every page, closed by default on phones), not `new GUI()`.
@@ -63,7 +64,7 @@ updates, labels and their tips, lil-gui names, `title` attributes — from `src/
   materials, textures, rays, band colours (`bands.ts`: the single source for band colours and texts).
 - `src/apps/` — one script per page. `common.ts` holds what every page shares: `createViewer`
   (renderer, scene, camera, controls, post-processing, resize), `createLabels`, `CameraTween`,
-  `faceCutPlane`, `dotTexture`, `createGui`, `addChips` (views and presets as chips; returns a highlighter for pages that also pick a view from their bar), `initPhoneLayout` / `isPhone`.
+  `faceCutPlane`, `dotTexture`, `createGui`, `addChips` (views and presets as chips; returns a highlighter for pages that also pick a view from their bar); it uses `initPhoneLayout` / `isPhone` from `src/phone.ts`.
   A new page should be built on it, not copy boilerplate.
 - `src/tokens.css` — shared design tokens (colours, radii, the self-hosted Inter font), imported by `style.css`
   and `landing.css`. One UI accent: Rubin teal (`--accent`); band colours are kept for light and filters.
@@ -159,6 +160,11 @@ decide between them, so the winner changes from pixel to pixel and from frame to
 Every repository, document, data set and visual reference the animations are built from is listed in
 `REFERENCES.md` (moved out of the README in Nov 2026; the README only links to it). Add any new source
 there in the same commit that uses it.
+
+Licences (Dec 2026): code MIT (`LICENSE`), content CC BY 4.0 (`LICENSE-CONTENT.md`), both
+"Copyright (c) 2026, Centre National de la Recherche Scientifique (CNRS)". A new source whose data ships
+with the site must allow redistribution, and be listed under "Not covered" in `LICENSE-CONTENT.md`.
+A new video file (a new language of the film, say) goes in its "Content means" list.
 
 ## Film (`film-3d.html`, `src/apps/film.ts`, `tools/film.cjs`; video pages: `film.html`, `src/media.ts`)
 

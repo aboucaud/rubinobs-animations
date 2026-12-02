@@ -67,8 +67,8 @@
 
     <footer>
       <div class="credits">
-        <p class="made">Made by <a href="https://aboucaud.github.io/">Alexandre Boucaud</a> using <a href="https://threejs.org/">Three.js</a> and <a href="https://claude.ai/">Claude</a></p>
-        <p class="links"><a href="./about.html">About</a><a href="https://github.com/aboucaud/rubinobs-animations"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></p>
+        <p class="links"><a href="./about.html"><span class="long">About this site</span><span class="short">About</span></a><a href="https://github.com/aboucaud/rubinobs-animations"><span class="long">Source code</span><span class="short">Source</span></a><a href="https://github.com/aboucaud/rubinobs-animations/blob/main/LICENSE-CONTENT.md">Licence</a></p>
+        <p class="made">Made by Alexandre Boucaud with Three.js and Claude. ©&nbsp;2026&nbsp;CNRS, code MIT, content CC&nbsp;BY&nbsp;4.0.</p>
         <p class="disclaimer">Not an official Rubin Observatory product.</p>
       </div>
     </footer>
@@ -76,6 +76,8 @@
   <canvas id="stars"></canvas>
   <script type="module">
     import '../src/i18n.ts';
+    import { initPhoneLayout } from '../src/phone.ts';
+    initPhoneLayout();
     import { MEDIA, mountVideo } from '../src/media.ts';
     mountVideo(document.getElementById('teaser'), MEDIA.loop, true);
   </script>
